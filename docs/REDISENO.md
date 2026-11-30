@@ -127,7 +127,18 @@ Cada módulo se cierra viéndolo en el navegador a 375 px y a 1440 px.
 - Recursos SVG: isotipo, fragmentos, marco con muescas y textura halftone como componentes reutilizables.
 - Corregir metadata, `lang="es-MX"` y favicon con el isotipo.
 
-### M1 · Sistema de componentes
+### M1 · Sistema de componentes — ✅ hecho (2026-11-29)
+> **Resultado:** componentes en `app/components/ui/`, importables desde `ui/index.ts`. Se pueden ver en `/guia-marca`.
+> - **`Button`** `primary` | `secondary` | `light` | `link` (+ `arrow`): mide 48 px de alto y en móvil ocupa todo el ancho por defecto. `components/Button.tsx` queda como reexportación.
+> - **`Card`** `surface` | `highlight` | `light` | `outline` (+ `interactive`, `padding`).
+> - **`SectionHeader`**: eyebrow + título display; un `<em>` dentro del título se pinta de teal o rosa.
+> - **`Pill`**: con `hueso` opcional.
+> - **`StepNumber`** e **`IconBadge`**: íconos de `react-icons/lu` con trazo grueso.
+> - Se borraron `HeroLogo.tsx`, `ComparisonColumn.tsx` y `QualificationColumn.tsx`.
+> - `components/Card.tsx`, la vieja con la luz que sigue al cursor, sigue en Problemática hasta M4.
+>
+> ⚠️ Con `cn()`, las clases `leading-*` van **después** de `text-*`, o tailwind-merge las descarta.
+
 - `Button` con 3 variantes reales: **primario rosa** (acción), **secundario contorno lavanda** y **enlace**. Un solo radio y estados de hover, foco y deshabilitado.
 - `Card`: **una familia** con variantes (`surface` oscura, `highlight` teal y `light` blanca con borde teal como en el pitch) que comparten radio, borde, padding y hover.
 - `SectionHeader`: eyebrow + título display + bajada. Reemplaza los encabezados hechos a mano.

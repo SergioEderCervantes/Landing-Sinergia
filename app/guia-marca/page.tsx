@@ -3,6 +3,8 @@
 
 import type { Metadata } from "next";
 import { Fragmento, Isotipo, MarcoMuesca } from "../components/brand";
+import { Button, Card, IconBadge, Pill, SectionHeader, StepNumber } from "../components/ui";
+import { LuChartNoAxesColumnIncreasing, LuGlobe, LuMegaphone, LuPenTool } from "react-icons/lu";
 
 export const metadata: Metadata = {
   title: "Guía de marca · Sinergia",
@@ -103,6 +105,78 @@ export default function GuiaMarca() {
               </p>
               <p className="mt-3 text-muted">Variante rosa, como las diapositivas interiores del pitch.</p>
             </MarcoMuesca>
+          </div>
+        </section>
+
+        <section>
+          <Titulo>Botones</Titulo>
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <Button href="/contacto" arrow>Evalúa mi negocio</Button>
+            <Button variant="secondary">Ver casos</Button>
+            <Button variant="light">Agencia creativa</Button>
+            <Button variant="link" fullWidth={false}>Enlace terciario</Button>
+          </div>
+          <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <Button size="sm" fullWidth={false}>Pequeño</Button>
+            <Button size="lg" arrow>Grande</Button>
+            <Button disabled>Deshabilitado</Button>
+          </div>
+        </section>
+
+        <section>
+          <Titulo>Pills</Titulo>
+          <div className="flex flex-wrap gap-2">
+            <Pill variant="pink" size="md">Estrategia que convierte</Pill>
+            <Pill variant="teal" size="md">Creatividad fresca</Pill>
+            <Pill variant="lavender" size="md" hueso>Forma hueso</Pill>
+            <Pill variant="outline">Eyebrow</Pill>
+          </div>
+        </section>
+
+        <section>
+          <Titulo>Encabezado de sección</Titulo>
+          <Card variant="outline" padding="lg">
+            <SectionHeader
+              eyebrow="Lo hacemos por ti"
+              title={<>No necesitas otra agencia, <em>necesitas resultados</em></>}
+              description="[PLACEHOLDER: bajada de 1–2 líneas que explica la sección]"
+            />
+          </Card>
+        </section>
+
+        <section>
+          <Titulo>Tarjetas</Titulo>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { v: "surface" as const, icon: <LuMegaphone />, t: "Marketing digital", d: "Tarjeta estándar (surface)." },
+              { v: "highlight" as const, icon: <LuChartNoAxesColumnIncreasing />, t: "Estrategia y datos", d: "Resultados y cifras (highlight)." },
+              { v: "outline" as const, icon: <LuPenTool />, t: "Branding y diseño", d: "Contenido secundario (outline)." },
+              { v: "light" as const, icon: <LuGlobe />, t: "Web y automatización", d: "Tarjeta clara del pitch (light)." },
+            ].map((c) => (
+              <Card key={c.v} variant={c.v} interactive>
+                <IconBadge variant={c.v === "light" ? "light" : "dark"}>{c.icon}</IconBadge>
+                <h3 className="mt-5 font-display text-2xl font-bold uppercase leading-none">{c.t}</h3>
+                <p className={c.v === "light" ? "mt-2 text-gunmetal/75" : "mt-2 text-muted"}>{c.d}</p>
+              </Card>
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <Titulo>Pasos e íconos</Titulo>
+          <ol className="grid gap-5 sm:grid-cols-2">
+            {["Escuchamos tu historia", "Diseñamos la estrategia", "Creamos y ejecutamos", "Analizamos y optimizamos"].map((p, i) => (
+              <li key={p} className="flex items-center gap-4">
+                <StepNumber n={i + 1} />
+                <span className="font-display text-2xl font-bold uppercase leading-none">{p}</span>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <IconBadge variant="light" size="lg"><LuMegaphone /></IconBadge>
+            <IconBadge variant="dark" size="lg"><LuGlobe /></IconBadge>
+            <IconBadge variant="pink" size="lg"><LuPenTool /></IconBadge>
+            <IconBadge variant="dark" size="sm"><LuChartNoAxesColumnIncreasing /></IconBadge>
           </div>
         </section>
 

@@ -126,6 +126,18 @@
   color: transparent;
 }
 
+/* Forma "hueso" del brandboard: muesca suave al centro, arriba y abajo */
+@utility pill-hueso {
+  -webkit-mask-image:
+    radial-gradient(ellipse 0.9rem 0.32rem at 50% 0, #0000 97%, #000 100%),
+    radial-gradient(ellipse 0.9rem 0.32rem at 50% 100%, #0000 97%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(ellipse 0.9rem 0.32rem at 50% 0, #0000 97%, #000 100%),
+    radial-gradient(ellipse 0.9rem 0.32rem at 50% 100%, #0000 97%, #000 100%);
+  mask-composite: intersect;
+}
+
 /* Contenedor estándar: 16 px de margen en móvil, 1200 px de ancho máximo */
 @utility container-brand {
   width: 100%;
