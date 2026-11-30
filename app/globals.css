@@ -60,6 +60,29 @@
 
   /* Movimiento */
   --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-entrada: entrada 0.9s var(--ease-brand) both;
+  --animate-iso-pieza: iso-pieza 1.3s var(--ease-brand) 0.25s both;
+  --animate-iso-bloque: iso-bloque 1.3s var(--ease-brand) 0.45s both;
+  --animate-flotar: flotar 7s ease-in-out 1.8s infinite;
+
+  /* Aparece subiendo (texto del hero, en cascada con animation-delay) */
+  @keyframes entrada {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  /* El isotipo se arma: las dos piezas llegan y encajan = "sinergia" */
+  @keyframes iso-pieza {
+    from { opacity: 0; transform: translate(-10%, 10%) rotate(-6deg); }
+    to { opacity: 1; transform: translate(0, 0) rotate(0); }
+  }
+  @keyframes iso-bloque {
+    from { opacity: 0; transform: translate(30%, -30%) rotate(12deg); }
+    to { opacity: 1; transform: translate(0, 0) rotate(0); }
+  }
+  @keyframes flotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
 }
 
 /* --------------------------------------------------------------------------

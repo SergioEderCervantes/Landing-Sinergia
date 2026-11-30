@@ -1,213 +1,90 @@
-"use client";
-import { useEffect, useRef, useState } from "react";
+// Hero (M3). Limpio a propósito: titular gigante en Apotek, bajada, dos
+// acciones y el isotipo que se arma. Sin marco ni adornos extra.
+// Móvil primero: en 375 px el titular, la bajada y la acción principal caben
+// en la primera pantalla; el isotipo va como acento detrás del texto.
+// Sin JavaScript: las animaciones son CSS y se apagan con prefers-reduced-motion.
 
-// ─── Types ────────────────────────────────────────────────────────────────────
-interface Particle {
-  x: number; y: number; r: number;
-  vx: number; vy: number;
-  alpha: number; teal: boolean;
-}
+import { Isotipo } from "../components/brand";
+import { Button } from "../components/ui";
+import { HERO } from "../content/inicio";
+import { SITIO } from "../content/sitio";
 
-// ─── HeroLogo ─────────────────────────────────────────────────────────────────
-function HeroLogo() {
-  return (
-    <div className="relative w-full h-full flex items-center justify-center">
-      <div className="absolute w-72 h-72 md:w-96 md:h-96 rounded-full bg-teal/10 blur-3xl animate-pulse pointer-events-none" />
-      <svg
-        className="w-[min(280px,80%)] md:w-[min(360px,90%)] h-auto drop-shadow-2xl animate-[float_7s_ease-in-out_infinite]"
-        viewBox="0 0 423 375"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M263.862 374.381C232.05 374.381 206.163 348.494 206.163 316.683V269.368C206.163 237.717 180.501 212.072 148.867 212.072H57.6987C25.8871 212.072 0 186.184 0 154.373V57.6987C0 25.8871 25.8871 0 57.6987 0H158.478C190.29 0 216.177 25.8871 216.177 57.6987V105.013C216.177 136.664 241.839 162.31 273.473 162.31H364.641C396.453 162.31 422.34 188.197 422.34 220.008V316.683C422.34 348.494 396.453 374.381 364.641 374.381H263.862Z"
-          fill="#E1E5F2"
-        />
-        <path
-          className="animate-[floatRect_7s_ease-in-out_infinite_1.2s]"
-          d="M384.997 0.190674H291.43C270.758 0.190674 254 16.9487 254 37.6207V87.3987C254 108.071 270.758 124.829 291.43 124.829H384.997C405.669 124.829 422.427 108.071 422.427 87.3987V37.6207C422.427 16.9487 405.669 0.190674 384.997 0.190674Z"
-          fill="#E1E5F2"
-        />
-      </svg>
-    </div>
-  );
-}
+const retraso = (ms: number) => ({ animationDelay: `${ms}ms` });
 
-// ─── Particles ────────────────────────────────────────────────────────────────
-function Particles() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d") as CanvasRenderingContext2D;
-    if (!ctx) return;
-    let animId: number;
-    canvas.width = canvas.offsetWidth;
-    canvas.height = canvas.offsetHeight;
-    const { width: W, height: H } = canvas;
-
-    const particles: Particle[] = Array.from({ length: 55 }, () => ({
-      x: Math.random() * W,
-      y: Math.random() * H,
-      r: Math.random() * 1.4 + 0.3,
-      vx: (Math.random() - 0.5) * 0.28,
-      vy: (Math.random() - 0.5) * 0.28,
-      alpha: Math.random() * 0.45 + 0.1,
-      teal: Math.random() > 0.75,
-    }));
-
-    function draw() {
-      ctx.clearRect(0, 0, W, H);
-      for (const p of particles) {
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = p.teal
-          ? `rgba(71,191,215,${p.alpha})`
-          : `rgba(255,255,255,${p.alpha})`;
-        ctx.fill();
-        p.x = (p.x + p.vx + W) % W;
-        p.y = (p.y + p.vy + H) % H;
-      }
-      animId = requestAnimationFrame(draw);
-    }
-    draw();
-    return () => cancelAnimationFrame(animId);
-  }, []);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      className="absolute inset-0 w-full h-full pointer-events-none opacity-60"
-    />
-  );
-}
-
-// ─── Hero Page ────────────────────────────────────────────────────────────────
 export default function Hero() {
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const t = setTimeout(() => setVisible(true), 80);
-    return () => clearTimeout(t);
-  }, []);
-
-  const fade = (delay: number) =>
-    `transition-all duration-700 ease-out ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`;
-
   return (
-    <>
-      <style>{`
-        @keyframes float {
-          0%, 100% { transform: translateY(0); }
-          50%       { transform: translateY(-14px); }
-        }
-        @keyframes floatRect {
-          0%, 100% { transform: translateY(0) rotate(0deg); }
-          50%       { transform: translateY(6px) rotate(0.8deg); }
-        }
-        @keyframes shimmer {
-          0%   { left: -80%; }
-          100% { left: 120%; }
-        }
-        .btn-cta::after {
-          content: '';
-          position: absolute;
-          inset-block: 0; left: -80%;
-          width: 55%;
-          background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
-          animation: shimmer 3.2s ease-in-out infinite 2s;
-        }
-      `}</style>
+    <section
+      aria-labelledby="hero-titulo"
+      className="relative flex min-h-svh flex-col overflow-x-clip pt-[calc(4rem+env(safe-area-inset-top))] pb-6 md:pt-24 md:pb-10"
+    >
+      {/* Brillos de fondo (ligeros: sin canvas ni blur gigante en móvil) */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute -top-24 -right-24 size-72 rounded-full bg-teal/15 blur-3xl md:size-[28rem]" />
+        <div className="absolute bottom-0 -left-24 size-64 rounded-full bg-shock-pink/10 blur-3xl md:size-96" />
+      </div>
 
-      <div className="relative min-h-svh overflow-hidden">
-        <Particles />
-
-        {/* Ambient gradient */}
-        <div className="absolute top-1/4 left-4 w-[480px] h-[480px] rounded-full bg-teal/5 blur-3xl pointer-events-none" />
-
-        {/* ── HERO ── (el header ahora es global, en app/layout.tsx) */}
-        <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center max-w-[1200px] mx-auto px-6 md:px-12 pt-24 md:pt-28 pb-12 min-h-svh">
-
-          {/* LEFT */}
-          <div className="flex flex-col gap-2 md:gap-3 text-center md:text-left items-center md:items-start">
-
-      
-
-            {/* Headline */}
-            <h1
-              className={`text-white font-bold leading-[1.08] tracking-[-0.03em] text-4xl md:text-5xl ${fade(200)}`}
-              style={{ transitionDelay: "200ms" }}
-            >
-              Consigue un flujo{" "}
-              <span className="bg-gradient-to-r from-white to-teal-400 bg-clip-text text-transparent">
-                predecible
-              </span>{" "}
-              de citas calificadas, sin perseguir leads ni vivir pegado al celular.
-            </h1>
-
-            {/* Subheadline */}
-            <p
-              className={`text-white/50 text-base md:text-lg leading-relaxed max-w-[480px] ${fade(340)}`}
-              style={{ transitionDelay: "340ms" }}
-            >
-              Instalamos un sistema de ventas que atrae a tu cliente ideal,
-              filtra a los curiosos y agenda automáticamente solo a quienes
-              están listos para comprar.
-            </p>
-
-            {/* CTA */}
+      <div className="container-brand relative flex flex-1 items-center py-10 md:py-14">
+          <div className="relative grid w-full items-center gap-8 lg:grid-cols-12 lg:gap-10">
+            {/* Isotipo: acento detrás del texto en móvil, columna propia en escritorio */}
             <div
-              className={`flex flex-col gap-1.5 items-center md:items-start ${fade(460)}`}
-              style={{ transitionDelay: "460ms" }}
+              aria-hidden
+              className="pointer-events-none absolute -top-6 -right-10 w-44 opacity-25 md:w-64 md:opacity-20 lg:static lg:order-2 lg:col-span-5 lg:w-full lg:opacity-100"
             >
-              <a
-                href="/contacto"
-                className="btn-cta relative overflow-hidden bg-white text-black font-bold text-sm md:text-base px-6 md:px-8 py-3.5 md:py-4 rounded-lg hover:-translate-y-0.5 hover:scale-[1.015] hover:shadow-[0_8px_30px_rgba(71,191,215,0.22)] active:scale-[0.985] transition-all duration-200"
-              >
-                Iniciar Diagnóstico de Viabilidad
-              </a>
-              <span className="text-teal-400 text-sm font-medium">
-                Solo toma 45 segundos
-              </span>
-            </div>
-
-            {/* Social proof */}
-            <div
-              className={`flex items-center gap-3 ${fade(580)}`}
-              style={{ transitionDelay: "580ms" }}
-            >
-              <div className="flex">
-                {[0, 1, 2, 3].map((i) => (
-                  <div
-                    key={i}
-                    className="w-7 h-7 rounded-full border-2 border-[#0a0a0a]"
-                    style={{
-                      background: `hsl(${158 + i * 28}, 38%, ${38 + i * 9}%)`,
-                      marginLeft: i > 0 ? "-7px" : "0",
-                    }}
-                  />
-                ))}
+              <div className="lg:animate-flotar">
+                <Isotipo
+                  color="var(--lavender-web)"
+                  colorBloque="var(--teal)"
+                  className="mx-auto w-full max-w-md drop-shadow-[0_30px_60px_rgb(0_15_22/0.6)] [&_.iso-bloque]:origin-center [&_.iso-bloque]:animate-iso-bloque [&_.iso-bloque]:[transform-box:fill-box] [&_.iso-pieza]:origin-center [&_.iso-pieza]:animate-iso-pieza [&_.iso-pieza]:[transform-box:fill-box]"
+                />
               </div>
-              <span className="text-white/40 text-sm">
-                +127 negocios ya tienen su sistema activo
-              </span>
+            </div>
+
+            <div className="relative lg:order-1 lg:col-span-7">
+              <p className="animate-entrada font-display text-base font-bold uppercase tracking-[0.02em] text-teal sm:text-lg" style={retraso(0)}>
+                {HERO.eyebrow}
+              </p>
+
+              <h1
+                id="hero-titulo"
+                className="mt-3 animate-entrada font-display text-[clamp(2.75rem,12.5vw,5.5rem)] lg:text-[5.5rem] xl:text-[6.5rem] font-bold uppercase leading-[0.88] tracking-[-0.01em]"
+                style={retraso(120)}
+              >
+                {HERO.titulo.antes}{" "}
+                <span className="text-brand-gradient">{HERO.titulo.destacado}</span>
+              </h1>
+
+              <p
+                className="mt-5 max-w-xl animate-entrada text-lg leading-relaxed text-muted text-pretty md:text-xl"
+                style={retraso(240)}
+              >
+                {HERO.bajada}
+              </p>
+
+              <div className="mt-7 flex animate-entrada flex-col gap-3 sm:flex-row" style={retraso(360)}>
+                <Button href={SITIO.cta.href} size="lg" arrow>
+                  {SITIO.cta.label}
+                </Button>
+                <Button href={HERO.ctaSecundario.href} variant="secondary" size="lg">
+                  {HERO.ctaSecundario.label}
+                </Button>
+              </div>
             </div>
           </div>
+      </div>
 
-          {/* RIGHT — hidden on mobile, shown on md+ */}
-          <div
-            className={`hidden md:block h-[500px] relative ${fade(280)}`}
-            style={{ transitionDelay: "280ms" }}
-          >
-            <HeroLogo />
-          </div>
-
-          {/* Mobile logo — smaller, shown only on mobile below content */}
-          <div className={`md:hidden h-[260px] relative ${fade(500)}`} style={{ transitionDelay: "500ms" }}>
-            <HeroLogo />
-          </div>
+      {/* Prueba de confianza: clientes reales de los casos */}
+      <div className="container-brand relative mt-6 animate-entrada" style={retraso(600)}>
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-subtle">{HERO.confianza.texto}</p>
+          <ul className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            {HERO.confianza.marcas.map((m) => (
+              <li key={m} className="font-display text-lg font-bold uppercase text-lavender-web/60">
+                {m}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-    </>
+    </section>
   );
 }

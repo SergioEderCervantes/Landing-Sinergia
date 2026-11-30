@@ -162,7 +162,23 @@ Cada módulo se cierra viéndolo en el navegador a 375 px y a 1440 px.
 - Un solo header sticky (logo + 3–4 anclas + CTA), con menú móvil.
 - Footer nuevo: lema, contacto (correo/WhatsApp), redes, ubicación (Aguascalientes) y aviso de privacidad.
 
-### M3 · Hero
+### M3 · Hero — ✅ hecho (2026-11-29)
+> **Resultado:** `sections/Hero.tsx` reescrito como componente de servidor, sin JS. El contenido está en `app/content/inicio.ts`.
+> - **Diseño limpio:**
+>   - titular "De invisible a *inolvidable*" en Apotek, con degradado teal → rosa;
+>   - bajada de agencia completa;
+>   - CTA rosa + "Ver casos";
+>   - franja de confianza con los clientes reales de los casos.
+> - **Ajuste tras revisión (2026-11-29):** el hero se sentía saturado. Se quitaron el marco con muescas, los fragmentos de las esquinas y las pills de servicios. Los servicios se presentan en su propia sección (M6). `MarcoMuesca` sigue disponible, pero se usa con moderación.
+> - **Isotipo que se arma:** las dos piezas llegan y encajan, y luego flota. Animaciones en CSS (`animate-entrada`, `animate-iso-*`, `animate-flotar`).
+> - Se quitaron el canvas de partículas, los avatares falsos, "+127 negocios" y "45 segundos".
+> - **Responsive:**
+>   - 360/375: el CTA queda en la primera pantalla (446 px de 812) y el isotipo va de acento detrás del texto;
+>   - 768: una columna;
+>   - ≥1024: dos columnas.
+>
+> ⚠️ En 768 px, "Logros clave" de Casos se sale 10 px. No se ve gracias a `overflow-x: clip`, pero se corrige en M5.
+
 - Fondo gunmetal con halftone y el isotipo animado (las piezas encajando = "sinergia").
 - Titular display en mayúsculas con una palabra en teal. El texto depende de la decisión de posicionamiento.
 - Un CTA rosa y una línea de confianza **real** (logos de clientes o una cifra verificable).
