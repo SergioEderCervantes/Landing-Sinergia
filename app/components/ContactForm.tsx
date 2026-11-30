@@ -230,7 +230,7 @@ export default function ContactForm() {
             />
           )}
 
-          <p id={errorId} aria-live="polite" className="mt-3 min-h-6 text-center text-sm font-medium text-shock-pink">
+          <p id={errorId} aria-live="polite" className="mt-3 min-h-6 text-center text-sm font-medium text-pink-texto">
             {error}
           </p>
 

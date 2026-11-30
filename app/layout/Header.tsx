@@ -7,7 +7,7 @@
 // Es transparente arriba del todo y se vuelve sólido al hacer scroll.
 // Siempre visible: la acción principal queda a la mano en todo momento.
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { FaWhatsapp } from "react-icons/fa6";
@@ -38,19 +38,45 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Menú abierto: bloquear el scroll del fondo y cerrar con Esc
+  // Menú abierto: bloquear el scroll del fondo, cerrar con Esc y mantener el
+  // foco dentro (menú + botón). Al cerrar, el foco vuelve al botón.
+  const botonRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
     const root = document.documentElement;
     const prev = root.style.overflow;
     root.style.overflow = "hidden";
     window.dispatchEvent(new Event("lenis:stop"));
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
+
+    const enfocables = () => [
+      botonRef.current,
+      ...(menuRef.current?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])") ?? []),
+    ].filter(Boolean) as HTMLElement[];
+
+    const enfocar = window.setTimeout(() => enfocables()[1]?.focus(), 60);
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        close();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const lista = enfocables();
+      const i = lista.indexOf(document.activeElement as HTMLElement);
+      const siguiente = e.shiftKey ? (i <= 0 ? lista.length - 1 : i - 1) : i === lista.length - 1 ? 0 : i + 1;
+      e.preventDefault();
+      lista[siguiente]?.focus();
+    };
     window.addEventListener("keydown", onKey);
+    const boton = botonRef.current;
+    const menu = menuRef.current;
     return () => {
+      window.clearTimeout(enfocar);
       root.style.overflow = prev;
       window.dispatchEvent(new Event("lenis:start"));
       window.removeEventListener("keydown", onKey);
+      if (menu?.contains(document.activeElement)) boton?.focus();
     };
   }, [open, close]);
 
@@ -103,6 +129,7 @@ export default function Header() {
             {/* Móvil */}
             <button
               type="button"
+              ref={botonRef}
               aria-expanded={open}
               aria-controls="menu-movil"
               aria-label={open ? "Cerrar menú" : "Abrir menú"}
@@ -141,6 +168,7 @@ export default function Header() {
 
       {/* Panel del menú móvil */}
       <div
+        ref={menuRef}
         id="menu-movil"
         role="dialog"
         aria-modal="true"

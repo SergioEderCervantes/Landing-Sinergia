@@ -15,7 +15,7 @@ function conResaltados(texto: string) {
   let n = 0;
   return texto.split(/(\*\*[^*]+\*\*)/g).map((parte, i) =>
     parte.startsWith("**") ? (
-      <strong key={i} className={`font-bold ${n++ % 2 === 0 ? "text-teal" : "text-shock-pink"}`}>
+      <strong key={i} className={`font-bold ${n++ % 2 === 0 ? "text-teal" : "text-pink-texto"}`}>
         {parte.slice(2, -2)}
       </strong>
     ) : (

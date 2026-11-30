@@ -39,14 +39,29 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es-MX" className={`${apotek.variable} ${arboria.variable}`}>
+    // suppressHydrationWarning: el script de abajo agrega la clase "js" antes de pintar.
+    <html lang="es-MX" className={`${apotek.variable} ${arboria.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Marca que hay JavaScript: solo entonces se ocultan los elementos que
+            se revelan al hacer scroll (sin JS, todo se ve normal). */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body className="flex min-h-dvh flex-col font-sans antialiased">
+        {/* Accesibilidad: primer elemento al tabular */}
+        <a
+          href="#contenido"
+          className="sr-only rounded-ui bg-lavender-web px-4 py-3 font-bold text-gunmetal focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-3"
+        >
+          Saltar al contenido
+        </a>
         <SmoothScroll />
         {/* En /contacto solo se muestra el formulario: sin header ni footer */}
         <SoloFueraDe rutas={["/contacto"]}>
           <Header />
         </SoloFueraDe>
-        <div className="flex flex-1 flex-col">{children}</div>
+        <div id="contenido" tabIndex={-1} className="flex flex-1 flex-col outline-none">
+          {children}
+        </div>
         <SoloFueraDe rutas={["/contacto"]}>
           <Footer />
         </SoloFueraDe>

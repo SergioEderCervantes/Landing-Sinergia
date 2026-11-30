@@ -12,7 +12,7 @@ import Parallax from "./Parallax";
 type Props = { caso: Exito; index: number; oscuro?: boolean };
 
 function Etiqueta({ children, tono = "subtle" }: { children: React.ReactNode; tono?: "subtle" | "pink" | "teal" }) {
-  const color = tono === "pink" ? "text-shock-pink" : tono === "teal" ? "text-teal" : "text-subtle";
+  const color = tono === "pink" ? "text-pink-texto" : tono === "teal" ? "text-teal" : "text-subtle";
   return <h4 className={`text-xs font-bold uppercase tracking-[0.18em] ${color}`}>{children}</h4>;
 }
 

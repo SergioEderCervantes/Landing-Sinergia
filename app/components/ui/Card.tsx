@@ -56,6 +56,7 @@ export function Card({
 }: CardProps) {
   return (
     <Tag
+      data-revelar
       className={cn(
         "relative rounded-card transition-[background-color,border-color] duration-300 ease-brand",
         variants[variant],

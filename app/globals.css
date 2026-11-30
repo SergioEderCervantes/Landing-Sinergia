@@ -24,7 +24,8 @@
   --surface: #063848;       /* tarjeta oscura */
   --surface-2: #0b4558;     /* tarjeta oscura en hover / elevada */
   --muted: #9eadbb;         /* texto secundario: 6.6:1 sobre gunmetal */
-  --subtle: #7d919f;        /* texto terciario / etiquetas: 4.6:1 sobre gunmetal */
+  --subtle: #93a6b4;        /* texto terciario / etiquetas: 5.9:1 sobre gunmetal, 5.0:1 sobre surface */
+  --pink-texto: #ff5ec8;    /* rosa para texto chico: 5.5:1 sobre gunmetal (el #FC2BB6 se queda para fondos) */
   --line: rgb(225 229 242 / 0.12);
   --line-strong: rgb(225 229 242 / 0.22);
   --sombra-card: 0 1px 0 0 rgb(225 229 242 / 0.06) inset, 0 24px 48px -24px rgb(0 15 22 / 0.7);
@@ -42,13 +43,14 @@
   --surface: #ffffff;
   --surface-2: #f7f8fc;
   --muted: #3d5a68;      /* 7.4:1 sobre blanco */
-  --subtle: #5a7281;     /* 4.9:1 sobre blanco */
+  --subtle: #4a6170;     /* 6.5:1 sobre blanco, 5.2:1 sobre lavanda */
   --line: rgb(2 43 58 / 0.1);
   --line-strong: rgb(2 43 58 / 0.2);
   --lavender-web: #022b3a; /* el "texto principal" pasa a gunmetal */
   --foreground: #022b3a;
-  --teal: #1689a3;       /* 4.0:1, para cifras y titulares grandes */
-  --shock-pink: #d8129a; /* 4.6:1 */
+  --teal: #127c93;       /* 4.9:1 sobre blanco */
+  --shock-pink: #d8129a; /* 4.7:1 */
+  --pink-texto: #d8129a;
   --sombra-card: 0 1px 2px rgb(2 43 58 / 0.06), 0 18px 40px -22px rgb(2 43 58 / 0.35);
   color: var(--foreground);
   color-scheme: light;
@@ -60,13 +62,14 @@
     --surface: #ffffff;
     --surface-2: #f7f8fc;
     --muted: #3d5a68;      /* 7.4:1 sobre blanco */
-    --subtle: #5a7281;     /* 4.9:1 sobre blanco */
+    --subtle: #4a6170;     /* 6.5:1 sobre blanco, 5.2:1 sobre lavanda */
     --line: rgb(2 43 58 / 0.1);
     --line-strong: rgb(2 43 58 / 0.2);
     --lavender-web: #022b3a; /* el "texto principal" pasa a gunmetal */
     --foreground: #022b3a;
-    --teal: #1689a3;       /* 4.0:1, para cifras y titulares grandes */
-    --shock-pink: #d8129a; /* 4.6:1 */
+    --teal: #127c93;       /* 4.9:1 sobre blanco */
+    --shock-pink: #d8129a; /* 4.7:1 */
+  --pink-texto: #d8129a;
     --sombra-card: 0 1px 2px rgb(2 43 58 / 0.06), 0 18px 40px -22px rgb(2 43 58 / 0.35);
     color: var(--foreground);
     color-scheme: light;
@@ -77,13 +80,14 @@
     --surface: #ffffff;
     --surface-2: #f7f8fc;
     --muted: #3d5a68;      /* 7.4:1 sobre blanco */
-    --subtle: #5a7281;     /* 4.9:1 sobre blanco */
+    --subtle: #4a6170;     /* 6.5:1 sobre blanco, 5.2:1 sobre lavanda */
     --line: rgb(2 43 58 / 0.1);
     --line-strong: rgb(2 43 58 / 0.2);
     --lavender-web: #022b3a; /* el "texto principal" pasa a gunmetal */
     --foreground: #022b3a;
-    --teal: #1689a3;       /* 4.0:1, para cifras y titulares grandes */
-    --shock-pink: #d8129a; /* 4.6:1 */
+    --teal: #127c93;       /* 4.9:1 sobre blanco */
+    --shock-pink: #d8129a; /* 4.7:1 */
+  --pink-texto: #d8129a;
     --sombra-card: 0 1px 2px rgb(2 43 58 / 0.06), 0 18px 40px -22px rgb(2 43 58 / 0.35);
     color: var(--foreground);
     color-scheme: light;
@@ -96,6 +100,7 @@
   /* Colores → bg-*, text-*, border-* */
   --color-gunmetal: var(--gunmetal);
   --color-shock-pink: var(--shock-pink);
+  --color-pink-texto: var(--pink-texto);
   --color-teal: var(--teal);
   --color-lavender-web: var(--lavender-web);
   --color-deep: var(--deep);
@@ -265,6 +270,22 @@
     background-image: radial-gradient(color-mix(in oklab, var(--lavender-web) 22%, transparent) 1px, transparent 1.6px);
     background-size: 8px 8px;
     mask-image: radial-gradient(ellipse 100% 100% at 100% 0%, #000 0%, transparent 75%);
+  }
+}
+
+/* Revelado al hacer scroll: encabezados y tarjetas aparecen subiendo al entrar
+   en pantalla (data-revelado lo pone components/SmoothScroll.tsx). Solo se
+   ocultan si hay JS (html.js) y nunca con movimiento reducido. */
+html.js [data-revelar]:not([data-revelado]) {
+  opacity: 0;
+}
+[data-revelado] {
+  animation: entrada 0.8s var(--ease-brand) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-revelar] {
+    opacity: 1 !important;
+    animation: none !important;
   }
 }
 

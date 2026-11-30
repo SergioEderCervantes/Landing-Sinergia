@@ -30,6 +30,7 @@ export function SectionHeader({
 }: SectionHeaderProps) {
   return (
     <header
+      data-revelar
       className={cn(
         "flex flex-col gap-4",
         align === "center" ? "items-center text-center" : "items-start text-left",

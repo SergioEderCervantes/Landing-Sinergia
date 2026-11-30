@@ -40,7 +40,8 @@ const destello =
   "before:transition-[left] before:duration-700 before:ease-brand hover:before:left-[125%]";
 
 const variants: Record<Variant, string> = {
-  primary: `${destello} bg-shock-pink text-white hover:shadow-pink`,
+  // Rosa de marca (#FC2BB6). Decisión de marca: el texto blanco queda en 3.4:1.
+  primary: `${destello} bg-[var(--pink-marca)] text-white hover:shadow-pink`,
   secondary:
     "border-2 border-line-strong text-lavender-web hover:border-teal hover:text-teal hover:bg-surface",
   light: `${destello} bg-lavender-web text-gunmetal hover:shadow-teal`,

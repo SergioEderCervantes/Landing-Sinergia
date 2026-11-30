@@ -64,5 +64,25 @@ export default function SmoothScroll() {
     return () => io.disconnect();
   }, [pathname]);
 
+  // Revelado al hacer scroll ([data-revelar] → data-revelado). Los que entran
+  // juntos aparecen en cascada (70 ms entre uno y otro).
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entradas) => {
+        let n = 0;
+        for (const e of entradas) {
+          if (!e.isIntersecting) continue;
+          const el = e.target as HTMLElement;
+          el.style.animationDelay = `${Math.min(n++, 5) * 70}ms`;
+          el.dataset.revelado = "";
+          io.unobserve(el);
+        }
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
+    );
+    document.querySelectorAll("[data-revelar]:not([data-revelado])").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [pathname]);
+
   return null;
 }

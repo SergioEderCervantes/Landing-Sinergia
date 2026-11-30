@@ -286,7 +286,23 @@ Cada módulo se cierra viéndolo en el navegador a 375 px y a 1440 px.
 >   - En táctil el borde se pinta al entrar la tarjeta en pantalla (`data-en-vista`, en `SmoothScroll.tsx`).
 > - **Parallax** (`components/Parallax.tsx`, solo `transform`, se apaga con movimiento reducido): imágenes de los casos, isotipo del hero y fragmentos de las bandas.
 
-### M8 · Movimiento y accesibilidad
+### M8 · Movimiento y accesibilidad — ✅ hecho (2026-11-30)
+> **Resultado:**
+> - **Contraste AA** (calculado por par de colores):
+>   - `--subtle` dark pasa a `#93A6B4` (5.0:1 sobre surface; antes 3.85).
+>   - Tema claro: `--teal` a `#127C93` (4.9:1) y `--subtle` a `#4A6170` (5.2:1 sobre lavanda).
+>   - Nuevo `--pink-texto` (`#FF5EC8` en oscuro, 5.5:1) para texto rosa chico: etiquetas de casos, errores del formulario y resaltados del manifiesto. El `#FC2BB6` se queda para fondos.
+> - **"Saltar al contenido":** es lo primero al tabular y lleva a `#contenido`.
+> - **Menú móvil:** al abrir, el foco va al primer enlace; Tab y Shift+Tab ciclan dentro del menú; Esc cierra y devuelve el foco al botón.
+> - **Revelado al hacer scroll:** encabezados de sección y tarjetas (`data-revelar`) aparecen subiendo, en cascada de 70 ms.
+>   - Solo se ocultan si hay JS (`html.js`, puesto por un script en `<head>`).
+>   - Con movimiento reducido se muestran sin animar.
+>   - Verificado: 30 de 30 elementos revelados al recorrer la página.
+> - Ya existían: foco visible teal, `prefers-reduced-motion` global, GSAP con `matchMedia`, Lenis desactivado con movimiento reducido, `aria-*` en menú y formulario, imágenes con `alt` y decoración con `aria-hidden`.
+>
+> **Decisión de marca (2026-11-30):** el botón principal conserva el rosa de marca `#FC2BB6`, aunque el texto blanco quede en 3.4:1 (AA pide 4.5:1). Se comparó contra `#D4108F` (4.9:1) y se eligió el de marca.
+
+### M8 (plan original)
 - Un criterio de animación común (duraciones y *easings*). Todo se apaga con `prefers-reduced-motion`.
 - Foco visible en marca, contraste AA y orden de tabulación.
 
