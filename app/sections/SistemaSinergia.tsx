@@ -76,7 +76,7 @@ export default function ProcessSteps({
   }, { scope: sectionCont });
 
   return (
-    <section ref={sectionCont} className="w-full text-white py-20">
+    <section id="proceso" ref={sectionCont} className="w-full scroll-mt-20 text-white py-20">
       <div className="grid grid-cols-12 gap-6">
         <div className="hidden lg:block" />
         <div className="col-span-12 lg:col-span-10 px-6 lg:px-0">

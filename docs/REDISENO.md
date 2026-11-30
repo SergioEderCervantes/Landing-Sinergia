@@ -145,7 +145,20 @@ Cada módulo se cierra viéndolo en el navegador a 375 px y a 1440 px.
 - `Pill` / `Badge` (forma hueso), `StepNumber` (recuadro rosa girado) e `Icon` (estilo del brandboard).
 - Borrar componentes muertos.
 
-### M2 · Header y footer
+### M2 · Header y footer — ✅ hecho (2026-11-29)
+> **Resultado:**
+> - **Contenido global** en `app/content/sitio.ts`: nav, CTA único "Evalúa mi negocio", contacto, redes y legal, con `[PLACEHOLDER]`.
+> - **`layout/Header.tsx`** en `app/layout.tsx`, el mismo en todas las páginas:
+>   - fijo y transparente arriba; se vuelve sólido al hacer scroll;
+>   - se esconde al bajar y reaparece al subir;
+>   - en móvil, menú a pantalla completa con bloqueo de scroll, cierre con Esc y `inert`.
+> - **`layout/Footer.tsx`**: marca, lema, CTA, navegación, contacto, redes (`layout/RedesSociales.tsx`, 44 px) y aviso de privacidad.
+> - **Página `/aviso-de-privacidad`** con la estructura LFPDPPP en placeholders. El texto final debe validarlo quien lleve lo legal.
+> - Se quitaron el header interno del Hero y el de /contacto.
+> - Las anclas temporales son `#servicios` (en "Qué incluye"), `#proceso` y `#casos`. Se reasignan cuando existan las secciones nuevas.
+>
+> 💡 **Dev:** Turbopack a veces no recarga `globals.css` en Windows. Si un cambio de CSS no aparece, hay que detener el servidor, borrar `.next` y volver a levantarlo.
+
 - Un solo header sticky (logo + 3–4 anclas + CTA), con menú móvil.
 - Footer nuevo: lema, contacto (correo/WhatsApp), redes, ubicación (Aguascalientes) y aviso de privacidad.
 

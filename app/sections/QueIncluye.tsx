@@ -29,7 +29,7 @@ const QueIncluye = () => {
   ];
 
   return (
-    <section ref={sectionRef} className="text-white py-20">
+    <section id="servicios" ref={sectionRef} className="text-white py-20">
       <div className="grid grid-cols-12 gap-6">
         <div className="hidden lg:block" />
 

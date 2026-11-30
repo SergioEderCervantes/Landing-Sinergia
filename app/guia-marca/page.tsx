@@ -32,7 +32,7 @@ function Titulo({ children }: { children: React.ReactNode }) {
 
 export default function GuiaMarca() {
   return (
-    <main className="relative min-h-dvh py-10 md:py-16">
+    <main className="relative pt-24 pb-10 md:pt-28 md:pb-16">
       <div aria-hidden className="bg-halftone pointer-events-none absolute inset-x-0 top-0 h-[70vh]" />
 
       <div className="container-brand relative space-y-14">

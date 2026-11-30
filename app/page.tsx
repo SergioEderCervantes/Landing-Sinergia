@@ -1,5 +1,4 @@
 import Hero from "./sections/Hero";
-import Header from "./layout/Header";
 import Problematica from "./sections/Problematica";
 import CasosSistema from "./sections/CasosSistema";
 import LoQueCambia from "./sections/LoQueCambia";

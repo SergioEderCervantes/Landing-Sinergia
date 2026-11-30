@@ -125,27 +125,8 @@ export default function Hero() {
         {/* Ambient gradient */}
         <div className="absolute top-1/4 left-4 w-[480px] h-[480px] rounded-full bg-teal/5 blur-3xl pointer-events-none" />
 
-        {/* ── HEADER ── */}
-        <header
-          className={`relative z-20 flex items-center justify-between px-6 py-4 md:px-12 md:py-5 ${fade(0)}`}
-          style={{ transitionDelay: "0ms" }}
-        >
-          <a href="/" className="block w-32 md:w-40 shrink-0">
-            <img src="/logos/logotipo_blanco.svg" alt="Sinergia" className="w-full" />
-          </a>
-
-          <div className="flex-1" />
-
-          <a
-            href="/contacto"
-            className="bg-white text-black text-xs md:text-sm font-bold px-4 md:px-5 py-2 rounded-full hover:scale-105 hover:shadow-lg transition-transform duration-200"
-          >
-            Evalúa mi negocio
-          </a>
-        </header>
-
-        {/* ── HERO ── */}
-        <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center max-w-[1200px] mx-auto px-6 md:px-12 pt-6 md:pt-8 pb-12 min-h-[calc(100vh-72px)]">
+        {/* ── HERO ── (el header ahora es global, en app/layout.tsx) */}
+        <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center max-w-[1200px] mx-auto px-6 md:px-12 pt-24 md:pt-28 pb-12 min-h-svh">
 
           {/* LEFT */}
           <div className="flex flex-col gap-2 md:gap-3 text-center md:text-left items-center md:items-start">
