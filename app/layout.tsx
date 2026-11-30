@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import Header from "./layout/Header";
 import Footer from "./layout/Footer";
+import SmoothScroll from "./components/SmoothScroll";
 
 // Display de marca (titulares, en mayúsculas). Es la letra del pitch deck.
 const apotek = localFont({
@@ -39,6 +40,7 @@ export default function RootLayout({
   return (
     <html lang="es-MX" className={`${apotek.variable} ${arboria.variable}`}>
       <body className="flex min-h-dvh flex-col font-sans antialiased">
+        <SmoothScroll />
         <Header />
         <div className="flex flex-1 flex-col">{children}</div>
         <Footer />

@@ -3,6 +3,7 @@
 // en móvil la tarjeta ya se ve completa.
 
 import { LuMegaphoneOff, LuShapes, LuUnplug } from "react-icons/lu";
+import { BandaClara } from "../components/brand";
 import { Card, IconBadge, SectionHeader } from "../components/ui";
 import { PROBLEMA } from "../content/inicio";
 
@@ -15,7 +16,7 @@ const ICONOS = {
 export default function Problematica() {
   const { titulo } = PROBLEMA;
   return (
-    <section aria-labelledby="problema-titulo" className="py-20 md:py-28">
+    <BandaClara aria-labelledby="problema-titulo" sentido="izquierda">
       <div className="container-brand">
         <SectionHeader
           id="problema-titulo"
@@ -51,6 +52,6 @@ export default function Problematica() {
           })}
         </ul>
       </div>
-    </section>
+    </BandaClara>
   );
 }

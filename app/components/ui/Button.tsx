@@ -31,11 +31,19 @@ const base =
   "focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-teal " +
   "disabled:pointer-events-none disabled:opacity-45 active:scale-[0.98]";
 
+// Hover sin saltos: el botón no se mueve. Un destello cruza el botón, aparece
+// un halo del color de marca y la flecha avanza.
+const destello =
+  "relative isolate overflow-hidden " +
+  "before:pointer-events-none before:absolute before:inset-y-0 before:-left-3/4 before:-z-10 before:w-1/2 before:skew-x-[-20deg] " +
+  "before:bg-linear-to-r before:from-transparent before:via-white/35 before:to-transparent " +
+  "before:transition-[left] before:duration-700 before:ease-brand hover:before:left-[125%]";
+
 const variants: Record<Variant, string> = {
-  primary: "bg-shock-pink text-white hover:-translate-y-0.5 hover:shadow-pink",
+  primary: `${destello} bg-shock-pink text-white hover:shadow-pink`,
   secondary:
     "border-2 border-line-strong text-lavender-web hover:border-teal hover:text-teal hover:bg-surface",
-  light: "bg-lavender-web text-gunmetal hover:-translate-y-0.5 hover:bg-white hover:shadow-teal",
+  light: `${destello} bg-lavender-web text-gunmetal hover:shadow-teal`,
   link: "px-0! h-auto! text-teal normal-case tracking-normal underline-offset-4 hover:underline",
   // Alias de compatibilidad para el código anterior
   outline:

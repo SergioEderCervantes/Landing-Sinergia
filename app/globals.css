@@ -12,6 +12,8 @@
   --shock-pink: #fc2bb6;
   --teal: #47bfd7;
   --lavender-web: #e1e5f2;
+  --teal-marca: #47bfd7;    /* teal original, fijo aunque una sección redefina --teal */
+  --pink-marca: #fc2bb6;    /* rosa original, fijo aunque una sección redefina --shock-pink */
 
   /* Derivados para la interfaz */
   --deep: #1f4250;          /* esquinas del degradado del pitch */
@@ -21,6 +23,7 @@
   --subtle: #7d919f;        /* texto terciario / etiquetas: 4.6:1 sobre gunmetal */
   --line: rgb(225 229 242 / 0.12);
   --line-strong: rgb(225 229 242 / 0.22);
+  --sombra-card: 0 1px 0 0 rgb(225 229 242 / 0.06) inset, 0 24px 48px -24px rgb(0 15 22 / 0.7);
 
   --background: var(--gunmetal);
   --foreground: var(--lavender-web);
@@ -28,7 +31,32 @@
   color-scheme: dark;
 }
 
-@theme {
+/* Tema claro (secciones de contraste). Redefine los mismos tokens, así los
+   componentes (Card, Pill, SectionHeader…) funcionan sin cambios dentro.
+   Teal y rosa se oscurecen un poco para que el texto pase AA sobre blanco. */
+.tema-claro {
+  --surface: #ffffff;
+  --surface-2: #f7f8fc;
+  --muted: #3d5a68;      /* 7.4:1 sobre blanco */
+  --subtle: #5a7281;     /* 4.9:1 sobre blanco */
+  --line: rgb(2 43 58 / 0.1);
+  --line-strong: rgb(2 43 58 / 0.2);
+  --lavender-web: #022b3a; /* el "texto principal" pasa a gunmetal */
+  --foreground: #022b3a;
+  --teal: #1689a3;       /* 4.0:1, para cifras y titulares grandes */
+  --shock-pink: #d8129a; /* 4.6:1 */
+  /* Fondo de la banda: lavanda de marca → ligero tinte teal */
+  --banda-a: #e1e5f2;
+  --banda-b: #e6eaf4;
+  --banda-c: #d2e4ed;
+  --sombra-card: 0 1px 2px rgb(2 43 58 / 0.06), 0 18px 40px -22px rgb(2 43 58 / 0.35);
+  color: var(--foreground);
+  color-scheme: light;
+}
+
+/* Colores en "inline": las utilidades leen var(--surface) etc. en cada
+   elemento, así .tema-claro puede redefinirlos por sección. */
+@theme inline {
   /* Colores → bg-*, text-*, border-* */
   --color-gunmetal: var(--gunmetal);
   --color-shock-pink: var(--shock-pink);
@@ -44,6 +72,11 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
+  /* Sombra de tarjeta: también cambia por sección */
+  --shadow-card: var(--sombra-card);
+}
+
+@theme {
   /* Tipografías de marca: Apotek (display) y Arboria (texto) */
   --font-display: var(--font-apotek), "Arial Narrow", system-ui, sans-serif;
   --font-sans: var(--font-arboria), system-ui, sans-serif;
@@ -53,8 +86,7 @@
   --radius-card: 1.5rem;
   --radius-block: 2rem;
 
-  /* Sombras teñidas de gunmetal, nunca grises */
-  --shadow-card: 0 1px 0 0 rgb(225 229 242 / 0.06) inset, 0 24px 48px -24px rgb(0 15 22 / 0.7);
+  /* Sombras teñidas de marca, nunca grises */
   --shadow-pink: 0 10px 30px -10px rgb(252 43 182 / 0.55);
   --shadow-teal: 0 10px 30px -10px rgb(71 191 215 / 0.45);
 
@@ -92,7 +124,7 @@
   html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-    scroll-behavior: smooth;
+    /* El scroll suave lo hace Lenis (components/SmoothScroll.tsx) */
     scroll-padding-top: 5.5rem; /* las anclas no quedan debajo del header fijo */
   }
 
@@ -135,6 +167,13 @@
   background-image: radial-gradient(rgb(225 229 242 / 0.09) 1px, transparent 1.6px);
   background-size: 7px 7px;
   mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 20%, transparent 75%);
+}
+
+/* Halftone en gunmetal para el tema claro */
+@utility bg-halftone-oscuro {
+  background-image: radial-gradient(rgb(2 43 58 / 0.09) 1px, transparent 1.6px);
+  background-size: 7px 7px;
+  mask-image: radial-gradient(ellipse 70% 60% at 100% 0%, #000 10%, transparent 70%);
 }
 
 /* Línea de marca: degradado teal → rosa (marcos y separadores del pitch) */

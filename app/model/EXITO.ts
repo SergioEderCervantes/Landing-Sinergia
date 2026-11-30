@@ -1,134 +1,115 @@
-interface Impact {
-  results: Record<string, string>[];
-  // testimony: string;
+// Casos de éxito (M5). Las cifras deben ser reales y verificables.
+// `metricas` son los números grandes; `logros` el detalle. Sin duplicar.
+
+export interface Metrica {
+  valor: string;
+  etiqueta: string;
+}
+
+export interface Logro {
+  titulo: string;
+  texto: string;
 }
 
 export interface Exito {
-  number: number;
+  slug: string;
   name: string;
+  categoria: string;
   shortDesc: string;
   before: string;
   services: string[];
-  impact: Impact;
-  hImage: string;
-  vImage: string;
+  metricas: Metrica[];
+  logros: Logro[];
+  imagen: { src: string; ancho: number; alto: number; posicion?: string };
+  /** Solo se muestra si el cliente lo aprobó por escrito. */
+  testimonio?: { texto: string; autor: string; aprobado: boolean };
 }
 
-const vestinovia: Exito = {
-  number: 2,
-  name: "VestiNovia",
-  shortDesc:
-    "Boutique de vestidos de novia en Aguascalientes que buscaba más citas y mayor conexión emocional con sus clientas.",
-
-  before:
-    "Antes de trabajar con Sinergia, Vestinovia ya hacía publicidad, pero no tenía una estrategia clara. Las campañas no eran constantes y el contenido se enfocaba más en los modelos que de lo que realmente siente una novia cuando busca el suyo.",
-
-  services: [
-    "Estrategia completa de publicidad en Meta Ads",
-    "Creación y grabación de videos tipo Reel enfocados en generar citas",
-    "Guiones emocionales pensados para conectar con novias reales",
-  ],
-
-  impact: {
-    results: [
-      {
-        "Costo por conversacion":
-          "Logramos anuncios con costos por mensaje por debajo de 1 dolar.",
-      },
-      {
-        "Más volumen de citas":
-          "Se incrementó el número de conversaciones por WhatsApp de manera constante.",
-      },
-      {
-        "Mejor calidad de prospectos":
-          "Las novias comenzaron a llegar con mayor intención real de agendar y comprar.",
-      },
-      {
-        "Estabilidad en resultados":
-          "Las campañas dejaron de ser inestables y comenzaron a generar resultados más predecibles.",
-      },
-    ],
-    // testimony: "Sinergia nos ayudó a entender que no solo vendemos vestidos, vendemos una experiencia. Ahora nuestras campañas realmente conectan con las novias, recibimos más citas y sentimos que nuestra marca transmite seguridad y confianza."
-  },
-
-  hImage: "/images/casos-exito/vestiNovia_h.webp",
-  vImage: "/images/casos-exito/vestiNovia_v.webp",
-};
-
-
-const DBS_legal: Exito = {
-  number: 3,
-  name: "DBS Legal",
-  shortDesc:
-    "Despacho de abogados especializado en propiedad intelectual y derecho corporativo que transformó su presencia digital para captar clientes estratégicos desde el primer mes.",
-  before:
-    "Antes de trabajar con Sinergia, DBS Legal contaba con una presencia digital limitada que no reflejaba su expertise ni facilitaba la captación de clientes. Necesitaban una plataforma web moderna, optimizada para conversiones y que comunicara claramente el valor de sus servicios especializados.",
-  services: [
-    "Diseño y desarrollo web con enfoque en experiencia del usuario",
-    "Optimización técnica y estratégica para conversiones",
-    "SEO técnico y posicionamiento en buscadores",
-    "Integración de canales de contacto directo (formularios y WhatsApp)",
-    "Optimización de rendimiento y velocidad web",
-  ],
-  impact: {
-    results: [
-      {
-        "Retorno de inversión":
-          "Desde el mes uno de lanzamiento se generaron leads que se convirtieron en clientes, logrando ROI inmediato.",
-      },
-      {
-        "Presencia digital fortalecida":
-          "Posicionamiento como referente digital en el sector legal especializado.",
-      },
-      {
-        "Claridad de servicios":
-          "Los visitantes comprenden rápidamente las áreas de práctica y metodología de trabajo antes de contactar.",
-      },
-      {
-        "Rendimiento técnico":
-          "Puntuación de 94% en LiteSpeed, garantizando carga rápida y experiencia óptima.",
-      },
-    ],
-  },
-  hImage: "/images/casos-exito/DBS_h.webp",
-  vImage: "/images/casos-exito/DBS_h.webp",
-};
-
-const musacchioExito: Exito = {
-  number: 1,
+const musacchio: Exito = {
+  slug: "musacchio",
   name: "Musacchio Estudio",
+  categoria: "Branding y redes",
   shortDesc:
     "Arquitectura premium en Aguascalientes con una presencia digital que comunica valor, proceso y nivel desde el primer vistazo.",
   before:
     "El trabajo del estudio era fuerte, pero en redes no se entendía rápido el ‘por qué’ y la marca se percibía dispareja: publicaciones sin sistema visual constante y sin una narrativa clara del valor.",
   services: [
-    "Sistema visual aplicado a todo el contenido.",
-    "Producción y edición mensual de reels.",
-    "Carruseles y posts de posicionamiento.",
-    "Estrategia de publicaciones para elevar percepción y filtrar mejor al cliente.",
+    "Sistema visual aplicado a todo el contenido",
+    "Producción y edición mensual de reels",
+    "Carruseles y posts de posicionamiento",
+    "Estrategia de publicaciones para filtrar mejor al cliente",
   ],
-  impact: {
-    results: [
-      {
-        "Cuentas alcanzadas":
-          "+258% desde que el plan Sinergia fue implementado",
-      },
-      { Percepción: "Más premium, más consistente, más ‘marca’" },
-      {
-        "Mensaje en 3 segundos":
-          "La gente entiende rápido el nivel y el enfoque del estudio",
-      },
-      { "Actividad del perfil": "118% de crecimiento en solo 3 meses" },
-    ],
-    // testimony:"Ahora nuestra presencia digital se siente al nivel de nuestros proyectos. La gente entiende mejor lo que hacemos y por qué lo hacemos así.",
+  metricas: [
+    { valor: "+258%", etiqueta: "cuentas alcanzadas desde el plan Sinergia" },
+    { valor: "+118%", etiqueta: "actividad del perfil en solo 3 meses" },
+  ],
+  logros: [
+    { titulo: "Percepción", texto: "Más premium, más consistente, más ‘marca’." },
+    { titulo: "Mensaje en 3 segundos", texto: "La gente entiende rápido el nivel y el enfoque del estudio." },
+  ],
+  imagen: { src: "/images/casos-exito/musacchio_1200.webp", ancho: 1200, alto: 2133, posicion: "50% 40%" },
+  testimonio: {
+    texto:
+      "Ahora nuestra presencia digital se siente al nivel de nuestros proyectos. La gente entiende mejor lo que hacemos y por qué lo hacemos así.",
+    autor: "[PLACEHOLDER: nombre y cargo]",
+    aprobado: false,
   },
-  // Reemplaza por tus rutas reales
-  hImage: "/images/casos-exito/musacchio_h.webp",
-  vImage: "/images/casos-exito/musacchio_h.webp",
 };
 
-export const CASOS: Exito[] = [
-  musacchioExito,
-  vestinovia,
-  DBS_legal,
-];
+const vestinovia: Exito = {
+  slug: "vestinovia",
+  name: "VestiNovia",
+  categoria: "Meta Ads y video",
+  shortDesc:
+    "Boutique de vestidos de novia en Aguascalientes que buscaba más citas y mayor conexión emocional con sus clientas.",
+  before:
+    "VestiNovia ya hacía publicidad, pero sin una estrategia clara. Las campañas no eran constantes y el contenido se enfocaba más en los modelos que en lo que realmente siente una novia cuando busca el suyo.",
+  services: [
+    "Estrategia completa de publicidad en Meta Ads",
+    "Videos tipo reel enfocados en generar citas",
+    "Guiones emocionales para conectar con novias reales",
+  ],
+  metricas: [
+    { valor: "<1 USD", etiqueta: "costo por conversación en WhatsApp" },
+    { valor: "Más citas", etiqueta: "conversaciones constantes cada mes" },
+  ],
+  logros: [
+    { titulo: "Mejor calidad de prospectos", texto: "Las novias llegan con intención real de agendar y comprar." },
+    { titulo: "Estabilidad en resultados", texto: "Las campañas dejaron de ser inestables y hoy son predecibles." },
+  ],
+  imagen: { src: "/images/casos-exito/vestiNovia_1600.webp", ancho: 1600, alto: 800, posicion: "50% 30%" },
+  testimonio: {
+    texto:
+      "Sinergia nos ayudó a entender que no solo vendemos vestidos, vendemos una experiencia. Ahora nuestras campañas realmente conectan con las novias, recibimos más citas y sentimos que nuestra marca transmite seguridad y confianza.",
+    autor: "[PLACEHOLDER: nombre y cargo]",
+    aprobado: false,
+  },
+};
+
+const dbsLegal: Exito = {
+  slug: "dbs-legal",
+  name: "DBS Legal",
+  categoria: "Sitio web y SEO",
+  shortDesc:
+    "Despacho especializado en propiedad intelectual y derecho corporativo que transformó su presencia digital para captar clientes estratégicos.",
+  before:
+    "DBS Legal tenía una presencia digital limitada que no reflejaba su experiencia ni facilitaba la captación de clientes. Necesitaba una web moderna, optimizada para convertir y que explicara con claridad sus servicios.",
+  services: [
+    "Diseño y desarrollo web centrado en la experiencia",
+    "Optimización para conversiones",
+    "SEO técnico y posicionamiento",
+    "Formularios y WhatsApp integrados",
+    "Rendimiento y velocidad web",
+  ],
+  metricas: [
+    { valor: "Mes 1", etiqueta: "leads que se volvieron clientes: ROI inmediato" },
+    { valor: "94%", etiqueta: "puntuación de rendimiento en LiteSpeed" },
+  ],
+  logros: [
+    { titulo: "Presencia digital fortalecida", texto: "Referente digital en el sector legal especializado." },
+    { titulo: "Claridad de servicios", texto: "Los visitantes entienden las áreas de práctica antes de contactar." },
+  ],
+  imagen: { src: "/images/casos-exito/DBS_h.webp", ancho: 998, alto: 598 },
+};
+
+export const CASOS: Exito[] = [musacchio, vestinovia, dbsLegal];

@@ -4,10 +4,10 @@
 //  - < md: logo + botón de menú (44 px) que abre un panel a pantalla completa
 //    con los enlaces, la acción principal y el contacto rápido.
 //  - ≥ md: logo + navegación por anclas + acción principal.
-// Es transparente arriba del todo, se vuelve sólido al hacer scroll y se esconde
-// al bajar (se muestra al subir) para dejar más pantalla al contenido en móvil.
+// Es transparente arriba del todo y se vuelve sólido al hacer scroll.
+// Siempre visible: la acción principal queda a la mano en todo momento.
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { LuMenu, LuX } from "react-icons/lu";
@@ -19,8 +19,6 @@ import RedesSociales from "./RedesSociales";
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
-  const lastY = useRef(0);
   // Cada enlace del menú llama a close() al tocarse, así que el menú se cierra
   // tanto al navegar a otra página como al ir a un ancla de la misma.
   const close = useCallback(() => setOpen(false), []);
@@ -32,10 +30,7 @@ export default function Header() {
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(() => {
-        const y = window.scrollY;
-        setScrolled(y > 8);
-        setHidden(y > 160 && y > lastY.current);
-        lastY.current = y;
+        setScrolled(window.scrollY > 8);
         ticking = false;
       });
     };
@@ -50,10 +45,12 @@ export default function Header() {
     const root = document.documentElement;
     const prev = root.style.overflow;
     root.style.overflow = "hidden";
+    window.dispatchEvent(new Event("lenis:stop"));
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
     window.addEventListener("keydown", onKey);
     return () => {
       root.style.overflow = prev;
+      window.dispatchEvent(new Event("lenis:start"));
       window.removeEventListener("keydown", onKey);
     };
   }, [open, close]);
@@ -64,9 +61,8 @@ export default function Header() {
     <>
       <header
         className={[
-          "fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-[transform,background-color,border-color] duration-500 ease-brand",
-          solid ? "border-b border-line bg-gunmetal/85 backdrop-blur-md" : "border-b border-transparent",
-          hidden && !open ? "-translate-y-full" : "translate-y-0",
+          "fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-[background-color,border-color] duration-500 ease-brand",
+          solid ? "border-b border-white/10 bg-gunmetal/90 backdrop-blur-md" : "border-b border-transparent",
         ].join(" ")}
       >
         <div className="container-brand flex h-16 items-center justify-between gap-4 md:h-20">

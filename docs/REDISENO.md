@@ -195,11 +195,36 @@ Cada módulo se cierra viéndolo en el navegador a 375 px y a 1440 px.
 - Tarjetas de problema con la nueva `Card`. El hover se limita a un detalle (borde o ícono), no a todo el texto.
 - Proceso en 4 pasos como en el pitch ("Escuchamos → … → Optimizamos") con `StepNumber`, conservando la línea que avanza con el scroll.
 
-### M5 · Casos de éxito
+### M5 · Casos de éxito — ✅ hecho (2026-11-29)
+> **Resultado:**
+> - **Datos en `model/EXITO.ts`** con campos `categoria`, `metricas` (cifras grandes), `logros` (detalle, sin repetir lo de las métricas), `imagen` y `testimonio`. El testimonio solo se muestra si `aprobado: true`; por ahora todos están en `false`.
+> - **`components/CaseStudyCard.tsx`**, bento con `Card`:
+>   - orden: intro + situación inicial → imagen → 2 cifras → estrategia → logros;
+>   - en lg la imagen alterna de lado entre casos;
+>   - se quitó "ESTADO: CRÍTICO".
+> - **Sección** "Marcas que ya son *imposibles de ignorar*", con CTA al final.
+> - **Imágenes:** el sitio es `output: "export"`, así que va `images.unoptimized: true` en `next.config.ts` y las imágenes se preparan ya redimensionadas. Se crearon `vestiNovia_1600.webp` (de 398 KB a 66 KB) y `musacchio_1200.webp`. Los originales siguen en `public/` y se pueden borrar si no se necesitan.
+> - Corregido el desborde de 768 px.
+
 - Mismo bento, con la piel nueva.
 - **Cifras grandes** en display (+258 %, +118 %, <1 USD).
 - Sin la duplicación impacto/logros y sin "ESTADO: CRÍTICO".
 - Imágenes con marco de marca y un testimonio si el cliente lo aprueba (ya hay textos comentados en `EXITO.ts`).
+
+### Ajustes tras revisión (2026-11-29)
+> - **Navbar siempre visible:** ya no se esconde al bajar.
+> - **Hover del botón principal sin salto:** el botón no se mueve. Un destello cruza el botón, aparece un halo rosa y la flecha avanza. Aplica a `primary` y `light`.
+> - **Banda clara diagonal:** `components/brand/BandaClara.tsx`.
+>   - Es un tramo claro de borde a borde, **sin redondeo**, con los bordes superior e inferior en diagonal (`clip-path`, 6vw) y una cinta teal desfasada detrás.
+>   - **Fondo:** el blanco contrastaba demasiado. Ahora la banda usa el **lavanda de marca** (`--banda-a/b/c`: `#E1E5F2` → tinte teal), con brillos teal y rosa difuminados, halftone y fragmentos del isotipo en teal y rosa. Las tarjetas siguen blancas y resaltan encima. `--teal-marca` y `--pink-marca` conservan los colores originales.
+>   - **Se mueve con el scroll:** la inclinación se suaviza (GSAP en `--t`), pero nunca queda plana. Con movimiento reducido se queda fija.
+>   - Usa `.tema-claro` (en `globals.css`), que redefine los tokens: superficies blancas, texto gunmetal, y teal y rosa un poco más oscuros para pasar AA. Los colores se registran con `@theme inline` para que cada sección pueda redefinirlos. `--teal-marca` conserva el teal original.
+>   - Se aplica en **Problema**. En **Casos**, los casos alternan: claro (banda) → oscuro → claro.
+>   - Para usarla en otra sección: `<BandaClara sentido="izquierda|derecha">`.
+> - **Scroll suave:** Lenis (`components/SmoothScroll.tsx`), sincronizado con GSAP ScrollTrigger.
+>   - En táctil el scroll es nativo y con movimiento reducido no se activa.
+>   - Las anclas llevan un desfase de -88 px por el header.
+>   - El menú móvil lo pausa con los eventos `lenis:stop` / `lenis:start`.
 
 ### M6 · Diferenciales, antes/después y para quién
 - Consolidar "Lo que cambia", "Para quién" y "Qué incluye", que hoy repiten ideas, en dos secciones claras.
