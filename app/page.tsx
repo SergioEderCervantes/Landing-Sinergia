@@ -5,7 +5,7 @@ import LoQueCambia from "./sections/LoQueCambia";
 import ParaQuien from "./sections/ParaQuien";
 import QueIncluye from "./sections/QueIncluye";
 import EvaluacionGratuita from "./sections/EvaluacionGratuita";
-import ProcessSteps from "./sections/SistemaSinergia";
+import Proceso from "./sections/Proceso";
 
 
 export default function Home() {
@@ -16,7 +16,7 @@ export default function Home() {
         
         <Hero />
         <Problematica/>
-        <ProcessSteps/>
+        <Proceso />
         <CasosSistema />
         <LoQueCambia />
         <ParaQuien />

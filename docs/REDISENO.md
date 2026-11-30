@@ -183,7 +183,15 @@ Cada módulo se cierra viéndolo en el navegador a 375 px y a 1440 px.
 - Titular display en mayúsculas con una palabra en teal. El texto depende de la decisión de posicionamiento.
 - Un CTA rosa y una línea de confianza **real** (logos de clientes o una cifra verificable).
 
-### M4 · Problema y proceso
+### M4 · Problema y proceso — ✅ hecho (2026-11-29)
+> **Resultado:** el contenido está en `app/content/inicio.ts` (`PROBLEMA` y `PROCESO`). El copy de agencia es un borrador y se afina después.
+> - **`sections/Problematica.tsx`**: "Muchas marcas no logran *conectar* con su audiencia" (pitch, diapositiva 2), con 3 tarjetas `Card` + `IconBadge` rosa. Va en una columna en móvil y en tres desde lg.
+> - **`sections/Proceso.tsx`** (`#proceso`) reemplaza a `SistemaSinergia.tsx`. Son los 4 pasos del pitch con `StepNumber`:
+>   - una línea rosa avanza con el scroll y enciende cada paso (GSAP `scrub`, **sin pin**);
+>   - en móvil la línea es vertical; desde lg, horizontal;
+>   - con movimiento reducido todo se ve encendido.
+> - Se borró `components/Card.tsx`, la vieja con la luz que seguía al cursor. `SectionHeader` acepta `id` para `aria-labelledby`.
+
 - Tarjetas de problema con la nueva `Card`. El hover se limita a un detalle (borde o ícono), no a todo el texto.
 - Proceso en 4 pasos como en el pitch ("Escuchamos → … → Optimizamos") con `StepNumber`, conservando la línea que avanza con el scroll.
 

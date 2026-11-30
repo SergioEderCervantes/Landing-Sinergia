@@ -13,6 +13,8 @@ type SectionHeaderProps = {
   align?: "left" | "center";
   accent?: "teal" | "pink";
   as?: "h1" | "h2" | "h3";
+  /** id del título, para aria-labelledby de la sección. */
+  id?: string;
   className?: string;
 };
 
@@ -23,6 +25,7 @@ export function SectionHeader({
   align = "center",
   accent = "teal",
   as: Heading = "h2",
+  id,
   className,
 }: SectionHeaderProps) {
   return (
@@ -35,6 +38,7 @@ export function SectionHeader({
     >
       {eyebrow && <Pill variant="outline">{eyebrow}</Pill>}
       <Heading
+        id={id}
         className={cn(
           "font-display font-bold uppercase tracking-[-0.005em] text-balance",
           // El tamaño va antes del interlineado: tailwind-merge descarta un
