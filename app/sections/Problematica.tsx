@@ -16,7 +16,15 @@ const ICONOS = {
 export default function Problematica() {
   const { titulo } = PROBLEMA;
   return (
-    <BandaClara aria-labelledby="problema-titulo" sentido="izquierda">
+    // Escritorio: toda la sección va sobre una banda grande.
+    // Móvil: el título queda en oscuro y solo las tarjetas van sobre una banda chica.
+    <BandaClara
+      aria-labelledby="problema-titulo"
+      sentido="izquierda"
+      rango="escritorio"
+      sinPadding
+      className="pt-20 md:pt-28 lg:py-[calc(max(28px,6vw)+4rem)]"
+    >
       <div className="container-brand">
         <SectionHeader
           id="problema-titulo"
@@ -29,8 +37,18 @@ export default function Problematica() {
           }
           description={PROBLEMA.bajada}
         />
+      </div>
 
-        <ul className="mt-12 grid gap-4 md:mt-16 lg:grid-cols-3 lg:gap-6">
+      <BandaClara
+        as="div"
+        tamano="compacta"
+        sentido="izquierda"
+        rango="movil"
+        sinPadding
+        className="mt-8 py-[calc(max(22px,4vw)+1.5rem)] md:mt-10 md:py-[calc(max(22px,4vw)+2.5rem)] lg:mt-14 lg:py-0"
+      >
+        <div className="container-brand">
+        <ul className="grid gap-4 lg:grid-cols-3 lg:gap-6">
           {PROBLEMA.items.map((item, i) => {
             const Icono = ICONOS[item.icono];
             return (
@@ -51,7 +69,8 @@ export default function Problematica() {
             );
           })}
         </ul>
-      </div>
+        </div>
+      </BandaClara>
     </BandaClara>
   );
 }

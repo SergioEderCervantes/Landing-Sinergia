@@ -24,19 +24,23 @@ export default function CasosSistema() {
       </div>
 
       <div className="mt-8 md:mt-12">
-        {CASOS.map((caso, i) =>
-          i % 2 === 0 ? (
-            <BandaClara key={caso.slug} as="div" sentido={i % 4 === 0 ? "derecha" : "izquierda"}>
-              <div className="container-brand">
-                <CaseStudyCard caso={caso} index={i} />
-              </div>
-            </BandaClara>
-          ) : (
-            <div key={caso.slug} className="container-brand py-14 md:py-20">
+        {/* Cada caso va sobre una banda parcial. Las tarjetas alternan:
+            claras (1, 3) y oscuras sobre la banda (2). */}
+        {CASOS.map((caso, i) => (
+          <BandaClara
+            key={caso.slug}
+            as="div"
+            tamano="parcial"
+            tema={i % 2 === 0}
+            sinPadding
+            sentido={i % 2 === 0 ? "derecha" : "izquierda"}
+            className="py-12 md:py-16"
+          >
+            <div className="container-brand">
               <CaseStudyCard caso={caso} index={i} />
             </div>
-          ),
-        )}
+          </BandaClara>
+        ))}
       </div>
 
       <div className="container-brand mt-14 flex flex-col items-center gap-3 text-center md:mt-20">

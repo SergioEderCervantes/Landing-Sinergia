@@ -23,7 +23,8 @@ type CardProps = HTMLAttributes<HTMLElement> & {
 
 const variants: Record<Variant, string> = {
   surface: "bg-surface border border-line text-lavender-web shadow-card",
-  highlight: "bg-teal/10 border border-teal/30 text-lavender-web",
+  // Opaca (mezcla con la superficie) para que funcione sobre cualquier fondo
+  highlight: "bg-[color-mix(in_oklab,var(--teal)_12%,var(--surface))] border border-teal/30 text-lavender-web",
   light: "bg-white border-[6px] border-teal text-gunmetal shadow-teal",
   outline: "border border-line-strong text-lavender-web",
 };

@@ -14,6 +14,10 @@
   --lavender-web: #e1e5f2;
   --teal-marca: #47bfd7;    /* teal original, fijo aunque una sección redefina --teal */
   --pink-marca: #fc2bb6;    /* rosa original, fijo aunque una sección redefina --shock-pink */
+  /* Fondo de las bandas claras: lavanda de marca → ligero tinte teal */
+  --banda-a: #e1e5f2;
+  --banda-b: #e6eaf4;
+  --banda-c: #d2e4ed;
 
   /* Derivados para la interfaz */
   --deep: #1f4250;          /* esquinas del degradado del pitch */
@@ -45,13 +49,45 @@
   --foreground: #022b3a;
   --teal: #1689a3;       /* 4.0:1, para cifras y titulares grandes */
   --shock-pink: #d8129a; /* 4.6:1 */
-  /* Fondo de la banda: lavanda de marca → ligero tinte teal */
-  --banda-a: #e1e5f2;
-  --banda-b: #e6eaf4;
-  --banda-c: #d2e4ed;
   --sombra-card: 0 1px 2px rgb(2 43 58 / 0.06), 0 18px 40px -22px rgb(2 43 58 / 0.35);
   color: var(--foreground);
   color-scheme: light;
+}
+
+/* Tema claro solo en un rango de pantalla (bandas que cambian entre móvil y escritorio) */
+@media (max-width: 1023.98px) {
+  .tema-claro-movil {
+    --surface: #ffffff;
+    --surface-2: #f7f8fc;
+    --muted: #3d5a68;      /* 7.4:1 sobre blanco */
+    --subtle: #5a7281;     /* 4.9:1 sobre blanco */
+    --line: rgb(2 43 58 / 0.1);
+    --line-strong: rgb(2 43 58 / 0.2);
+    --lavender-web: #022b3a; /* el "texto principal" pasa a gunmetal */
+    --foreground: #022b3a;
+    --teal: #1689a3;       /* 4.0:1, para cifras y titulares grandes */
+    --shock-pink: #d8129a; /* 4.6:1 */
+    --sombra-card: 0 1px 2px rgb(2 43 58 / 0.06), 0 18px 40px -22px rgb(2 43 58 / 0.35);
+    color: var(--foreground);
+    color-scheme: light;
+  }
+}
+@media (min-width: 1024px) {
+  .tema-claro-escritorio {
+    --surface: #ffffff;
+    --surface-2: #f7f8fc;
+    --muted: #3d5a68;      /* 7.4:1 sobre blanco */
+    --subtle: #5a7281;     /* 4.9:1 sobre blanco */
+    --line: rgb(2 43 58 / 0.1);
+    --line-strong: rgb(2 43 58 / 0.2);
+    --lavender-web: #022b3a; /* el "texto principal" pasa a gunmetal */
+    --foreground: #022b3a;
+    --teal: #1689a3;       /* 4.0:1, para cifras y titulares grandes */
+    --shock-pink: #d8129a; /* 4.6:1 */
+    --sombra-card: 0 1px 2px rgb(2 43 58 / 0.06), 0 18px 40px -22px rgb(2 43 58 / 0.35);
+    color: var(--foreground);
+    color-scheme: light;
+  }
 }
 
 /* Colores en "inline": las utilidades leen var(--surface) etc. en cada

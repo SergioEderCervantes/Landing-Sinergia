@@ -85,7 +85,7 @@ export default function CaseStudyCard({ caso, index }: Props) {
       </Card>
 
       {/* 5 · Logros */}
-      <Card variant="outline" className="lg:col-span-6 lg:row-start-3">
+      <Card className="lg:col-span-6 lg:row-start-3">
         <Etiqueta tono="teal">Logros clave</Etiqueta>
         <ul className="mt-4 space-y-4">
           {caso.logros.map((l) => (

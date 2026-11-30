@@ -226,7 +226,26 @@ Cada módulo se cierra viéndolo en el navegador a 375 px y a 1440 px.
 >   - Las anclas llevan un desfase de -88 px por el header.
 >   - El menú móvil lo pausa con los eventos `lenis:stop` / `lenis:start`.
 
-### M6 · Diferenciales, antes/después y para quién
+### M6 · Diferenciales, antes/después y para quién — ✅ hecho (2026-11-29)
+> **Resultado:** contenido en `content/inicio.ts` (`SERVICIOS` y `DIFERENCIALES`). El copy es un borrador basado en el pitch.
+> - **`sections/Servicios.tsx`** (`#servicios`, ahora el ancla real del menú): "Todo lo que tu marca necesita, *en un mismo equipo*".
+>   - 4 tarjetas `Card light` (blancas con marco teal, como la diapositiva 5) con ícono, descripción y 3 entregables;
+>   - 1 columna en móvil, 2 en sm y 4 en xl.
+> - **`sections/Diferenciales.tsx`**: "No necesitas otra agencia, *necesitas resultados*".
+>   - 4 pilares en franjas rosa / teal alternas, escalonadas en lg;
+>   - el manifiesto en una tarjeta blanca con frases resaltadas.
+> - Se eliminaron `LoQueCambia`, `ParaQuien`, `QueIncluye` e `InclusionItem`, porque eran mensajes del "sistema de citas" y se repetían.
+> - **Ajustes tras revisión:**
+>   - **Servicios:** vuelve a las tarjetas oscuras (`Card` surface + `IconBadge` teal); las blancas no gustaron.
+>   - **Por qué Sinergia** dejó los colores planos:
+>     - el manifiesto va en grande, con barra en degradado y frases clave en `text-brand-gradient`;
+>     - los pilares son tarjetas oscuras con borde en degradado rosa / teal, ícono y brillo.
+>   - **Bandas más chicas, sin agregar más:** `BandaClara` acepta `tamano` (`normal` | `compacta` | `parcial` | `cinta`), `rango` (`siempre` | `movil` | `escritorio`, con `.tema-claro-movil` / `.tema-claro-escritorio`), `tema` y `sinPadding`.
+>     - **Problema:** en escritorio, banda grande con toda la sección; en móvil, el título va en oscuro y la banda queda chica, solo detrás de las tarjetas.
+>     - **Casos:** los tres van sobre una banda **parcial** que cubre la franja central. Los casos 1 y 3 tienen tarjetas claras; el 2, tarjetas oscuras sobre la banda.
+>   - `Card highlight` ahora es opaca (`color-mix`), y "Logros clave" usa `surface`, para leerse sobre cualquier fondo.
+> - **Nuevo orden de la página:** Hero → Problema (claro) → Servicios → Proceso → Casos (alternan) → Diferenciales → Evaluación (M7).
+
 - Consolidar "Lo que cambia", "Para quién" y "Qué incluye", que hoy repiten ideas, en dos secciones claras.
 - Usar las pills del pitch ("Estrategia que convierte", "Creatividad fresca", "Equipo cercano", "Soluciones a medida").
 - Servicios con íconos de marca.

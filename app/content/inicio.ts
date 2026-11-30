@@ -58,3 +58,51 @@ export const PROCESO = {
     { titulo: "Analizamos y optimizamos", texto: "Medimos resultados reales y ajustamos cada mes para seguir creciendo." },
   ],
 } as const;
+
+/** "Lo hacemos por ti" (pitch, diapositiva 5). Copy en borrador. */
+export const SERVICIOS = {
+  eyebrow: "Lo hacemos por ti",
+  titulo: { antes: "Todo lo que tu marca necesita,", destacado: "en un mismo equipo" },
+  bajada: "Marketing, diseño, datos y tecnología trabajando juntos. Sin coordinar a cinco proveedores distintos.",
+  items: [
+    {
+      icono: "marketing",
+      titulo: "Marketing digital con propósito",
+      texto: "Redes, contenido y campañas que conectan con tu audiencia y traen clientes.",
+      incluye: ["Gestión de redes sociales", "Producción de reels y foto", "Campañas en Meta y Google Ads"],
+    },
+    {
+      icono: "branding",
+      titulo: "Branding y diseño gráfico",
+      texto: "Una identidad clara y consistente que transmite el nivel real de tu marca.",
+      incluye: ["Identidad y logotipo", "Sistema visual de marca", "Diseño editorial y digital"],
+    },
+    {
+      icono: "datos",
+      titulo: "Estrategia y análisis de datos",
+      texto: "Decisiones con datos: sabemos qué funciona, por qué, y lo mejoramos cada mes.",
+      incluye: ["Estrategia de marca y contenido", "Métricas y reportes claros", "Optimización continua"],
+    },
+    {
+      icono: "web",
+      titulo: "Aplicaciones web y automatizaciones",
+      texto: "Sitios, apps y automatizaciones a la medida que ahorran tiempo y venden por ti.",
+      incluye: ["Sitios web y landing pages", "Software a la medida", "Automatización de WhatsApp y CRM"],
+    },
+  ],
+} as const;
+
+/** "No necesitas otra agencia" (pitch, diapositiva 7). */
+export const DIFERENCIALES = {
+  eyebrow: "Por qué Sinergia",
+  titulo: { antes: "No necesitas otra agencia,", destacado: "necesitas resultados" },
+  pilares: [
+    { titulo: "Estrategia que convierte", texto: "No hacemos likes vacíos, hacemos resultados." },
+    { titulo: "Creatividad fresca", texto: "Ideas nuevas que conectan con audiencias reales." },
+    { titulo: "Equipo cercano", texto: "Hablamos tu mismo idioma y crecemos contigo." },
+    { titulo: "Soluciones a medida", texto: "Cada marca es distinta: nada de paquetes genéricos." },
+  ],
+  /** Párrafo de la tarjeta blanca. Las frases entre ** se resaltan. */
+  manifiesto:
+    "Creamos estrategias que combinan **creatividad fresca** con datos reales para que tu marca no solo se vea bien, sino que conecte, crezca y venda. **Somos un equipo cercano**, apasionado y joven que entiende cómo piensan las audiencias de hoy. Contigo no queremos likes vacíos: **queremos resultados que hagan que tu marca sea imposible de ignorar.**",
+} as const;
