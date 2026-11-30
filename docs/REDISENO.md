@@ -97,9 +97,30 @@ Cambian los radios, los bordes, los fondos y los hovers. No se parecen a ninguna
 
 ## 3. Módulos
 
+### Principio transversal: móvil primero
+La mayoría de las visitas serán desde el celular. Por eso, en cada módulo:
+- Se diseña y se escribe primero para **375 px** (clases base sin prefijo) y después se amplía con `sm:`, `md:` y `lg:`.
+- Ningún ancho fijo provoca scroll horizontal. Se revisa a 360, 375, 414, 768, 1024 y 1440 px.
+- Los objetivos táctiles miden 44 px o más, los campos de texto usan 16 px o más (para que iOS no haga zoom) y se respetan las áreas seguras (`env(safe-area-inset-*)`).
+- Los efectos de hover se complementan o reemplazan en móvil, porque ahí no hay cursor. Los *pins* y el scroll horizontal se apilan en vertical.
+- Peso: imágenes con `next/image` y tamaños por breakpoint, y animaciones ligeras. En gama media, el canvas de partículas y los `blur` grandes se reducen o se quitan.
+
 Cada módulo se cierra viéndolo en el navegador a 375 px y a 1440 px.
 
-### M0 · Fundamentos de marca *(bloquea todo lo demás)*
+### M0 · Fundamentos de marca *(bloquea todo lo demás)* — ✅ hecho (2026-11-29)
+> **Resultado:**
+> - **Tokens** en `app/globals.css`:
+>   - colores `gunmetal`, `lavender-web`, `teal`, `shock-pink`, `deep`, `surface`, `surface-2`, `muted`, `subtle`, `line` y `line-strong`;
+>   - radios `--radius-ui/card/block`;
+>   - sombras `--shadow-card/pink/teal`;
+>   - utilidades `bg-halftone`, `bg-brand-line`, `text-brand-gradient` y `container-brand`.
+> - Fondo gunmetal fijo, sin depender del tema del sistema. Base móvil: sin scroll horizontal, foco visible y `prefers-reduced-motion`.
+> - **Piezas de marca** en `app/components/brand/`: `Isotipo`, `Fragmento` y `MarcoMuesca`.
+> - Favicon `app/icon.svg`.
+> - Página de revisión `/guia-marca`, que no se indexa y se borra antes de lanzar.
+>
+> Las secciones todavía usan clases viejas (`gray-*`, `bg-white/5`…). Se migran en cada módulo.
+
 - Tokens en `globals.css`: paleta completa, lavanda con opacidades para textos secundarios, radios, sombras y degradados del pitch.
 - **Una sola apariencia oscura (gunmetal), sin depender del tema del sistema.**
 - Tipografías de marca con `next/font/local` (display + texto), con su escala de títulos y texto.

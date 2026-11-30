@@ -12,7 +12,8 @@ import ProcessSteps from "./sections/SistemaSinergia";
 export default function Home() {
   return (
     <>
-      <main className="bg-linear-to-b from-white dark:from-black from-10% to-background  text-foreground">
+      <main className="relative text-foreground">
+        <div aria-hidden className="bg-halftone pointer-events-none absolute inset-x-0 top-0 h-[120vh]" />
         
         <Hero />
         <Problematica/>

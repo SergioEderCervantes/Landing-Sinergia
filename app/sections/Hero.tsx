@@ -12,7 +12,7 @@ interface Particle {
 function HeroLogo() {
   return (
     <div className="relative w-full h-full flex items-center justify-center">
-      <div className="absolute w-72 h-72 md:w-96 md:h-96 rounded-full bg-teal-500/10 blur-3xl animate-pulse pointer-events-none" />
+      <div className="absolute w-72 h-72 md:w-96 md:h-96 rounded-full bg-teal/10 blur-3xl animate-pulse pointer-events-none" />
       <svg
         className="w-[min(280px,80%)] md:w-[min(360px,90%)] h-auto drop-shadow-2xl animate-[float_7s_ease-in-out_infinite]"
         viewBox="0 0 423 375"
@@ -62,7 +62,7 @@ function Particles() {
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fillStyle = p.teal
-          ? `rgba(20,184,166,${p.alpha})`
+          ? `rgba(71,191,215,${p.alpha})`
           : `rgba(255,255,255,${p.alpha})`;
         ctx.fill();
         p.x = (p.x + p.vx + W) % W;
@@ -119,11 +119,11 @@ export default function Hero() {
         }
       `}</style>
 
-      <div className="relative min-h-screen bg-[#0a0a0a] overflow-hidden font-sans">
+      <div className="relative min-h-svh overflow-hidden">
         <Particles />
 
         {/* Ambient gradient */}
-        <div className="absolute top-1/4 left-4 w-[480px] h-[480px] rounded-full bg-teal-500/5 blur-3xl pointer-events-none" />
+        <div className="absolute top-1/4 left-4 w-[480px] h-[480px] rounded-full bg-teal/5 blur-3xl pointer-events-none" />
 
         {/* ── HEADER ── */}
         <header
@@ -181,7 +181,7 @@ export default function Hero() {
             >
               <a
                 href="/contacto"
-                className="btn-cta relative overflow-hidden bg-white text-black font-bold text-sm md:text-base px-6 md:px-8 py-3.5 md:py-4 rounded-lg hover:-translate-y-0.5 hover:scale-[1.015] hover:shadow-[0_8px_30px_rgba(20,184,166,0.22)] active:scale-[0.985] transition-all duration-200"
+                className="btn-cta relative overflow-hidden bg-white text-black font-bold text-sm md:text-base px-6 md:px-8 py-3.5 md:py-4 rounded-lg hover:-translate-y-0.5 hover:scale-[1.015] hover:shadow-[0_8px_30px_rgba(71,191,215,0.22)] active:scale-[0.985] transition-all duration-200"
               >
                 Iniciar Diagnóstico de Viabilidad
               </a>
