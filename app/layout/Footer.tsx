@@ -56,7 +56,7 @@ export default function Footer() {
                 </li>
               ))}
               <li>
-                <Link href={SITIO.cta.href} className={enlace}>
+                <Link href={SITIO.cta.href} prefetch={false} className={enlace}>
                   Contacto
                 </Link>
               </li>
@@ -103,7 +103,7 @@ export default function Footer() {
           <p>
             © {year} {SITIO.nombre}<span className="hidden sm:inline">. Todos los derechos reservados</span>.
           </p>
-          <Link href={SITIO.legal.avisoPrivacidad} className="inline-flex min-h-10 shrink-0 items-center hover:text-teal md:min-h-0">
+          <Link href={SITIO.legal.avisoPrivacidad} prefetch={false} className="inline-flex min-h-10 shrink-0 items-center hover:text-teal md:min-h-0">
             Aviso de privacidad
           </Link>
         </div>

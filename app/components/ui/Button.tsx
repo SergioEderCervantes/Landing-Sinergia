@@ -105,7 +105,9 @@ export function Button(props: ButtonProps | AnchorProps) {
       );
     }
     return (
-      <Link href={href} className={classes} {...anchor}>
+      // prefetch desactivado: con output "export", Next 16 pide la precarga con un
+      // nombre de archivo que no genera (404 en consola sin beneficio).
+      <Link href={href} prefetch={false} className={classes} {...anchor}>
         {content}
       </Link>
     );

@@ -265,7 +265,7 @@ export default function ContactForm() {
       {ultimo && (
         <p className="mx-auto mt-5 max-w-md text-center text-xs leading-relaxed text-subtle">
           Al enviar aceptas nuestro{" "}
-          <Link href={SITIO.legal.avisoPrivacidad} className="underline underline-offset-4 hover:text-teal">
+          <Link href={SITIO.legal.avisoPrivacidad} prefetch={false} className="underline underline-offset-4 hover:text-teal">
             aviso de privacidad
           </Link>
           . Solo usamos tus datos para contactarte sobre tu evaluación.

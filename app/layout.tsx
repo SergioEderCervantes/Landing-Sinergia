@@ -1,18 +1,17 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import Header from "./layout/Header";
 import Footer from "./layout/Footer";
 import SmoothScroll from "./components/SmoothScroll";
 import SoloFueraDe from "./layout/SoloFueraDe";
+import { SITIO } from "./content/sitio";
 
 // Display de marca (titulares, en mayúsculas). Es la letra del pitch deck.
+// Solo se carga el peso Bold: es el único que usa la landing (menos KB y un
+// archivo menos que precargar).
 const apotek = localFont({
-  src: [
-    { path: "./fonts/Apotek-Regular.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/Apotek-Medium.woff2", weight: "500", style: "normal" },
-    { path: "./fonts/Apotek-Bold.woff2", weight: "700", style: "normal" },
-  ],
+  src: [{ path: "./fonts/Apotek-Bold.woff2", weight: "700", style: "normal" }],
   variable: "--font-apotek",
   display: "swap",
 });
@@ -28,9 +27,33 @@ const arboria = localFont({
   display: "swap",
 });
 
+// SEO y redes. La imagen para compartir sale de app/opengraph-image.png y
+// app/twitter-image.png (convención de archivos de Next).
 export const metadata: Metadata = {
-  title: "Sinergia Studio · Agencia de marketing y software",
-  description: "[PLACEHOLDER: descripción para buscadores, 150–160 caracteres]",
+  metadataBase: new URL(SITIO.url),
+  title: {
+    default: `${SITIO.nombre} · Agencia de marketing y software`,
+    template: `%s · ${SITIO.nombre}`,
+  },
+  description: SITIO.seoDescripcion,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "es_MX",
+    siteName: SITIO.nombre,
+    title: `${SITIO.nombre} · ${SITIO.lema}`,
+    description: SITIO.seoDescripcion,
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITIO.nombre} · ${SITIO.lema}`,
+    description: SITIO.seoDescripcion,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#022b3a",
 };
 
 export default function RootLayout({

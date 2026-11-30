@@ -5,7 +5,8 @@ import type { Metadata } from "next";
 import { SITIO } from "../content/sitio";
 
 export const metadata: Metadata = {
-  title: `Aviso de privacidad · ${SITIO.nombre}`,
+  title: "Aviso de privacidad",
+  alternates: { canonical: "/aviso-de-privacidad" },
   description: `Cómo ${SITIO.nombre} trata los datos personales que recibe a través de este sitio.`,
 };
 

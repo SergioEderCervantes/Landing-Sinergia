@@ -306,7 +306,32 @@ Cada módulo se cierra viéndolo en el navegador a 375 px y a 1440 px.
 - Un criterio de animación común (duraciones y *easings*). Todo se apaga con `prefers-reduced-motion`.
 - Foco visible en marca, contraste AA y orden de tabulación.
 
-### M9 · SEO, rendimiento y QA
+### M9 · SEO, rendimiento y QA — ✅ hecho (2026-11-30)
+> **Resultado:**
+> - **SEO** en `app/layout.tsx`:
+>   - `metadataBase`, plantilla de título `%s · Sinergia Studio` y descripción de 152 caracteres (`SITIO.seoDescripcion`);
+>   - canonical por página, Open Graph y Twitter (`summary_large_image`) y `themeColor`.
+>   - **Datos estructurados** `ProfessionalService` (JSON-LD) en el inicio.
+> - **Imagen para compartir** `app/opengraph-image.png` y `twitter-image.png`: 1200×630 con Apotek, Arboria, isotipo y halftone, más texto alternativo.
+> - **`robots.txt`**, **`sitemap.xml`** (inicio, contacto y aviso) y **404 de marca** ("Esta página se volvió *invisible*").
+> - **Rendimiento:**
+>   - solo se carga Apotek Bold (se quitaron Regular y Medium);
+>   - se quitaron los SVG de ejemplo de Next en `public/`;
+>   - `prefetch={false}` en enlaces internos, porque con `export` Next 16 pedía archivos de precarga que no genera (404 en consola).
+>   - Medido en el export local, sin compresión: LCP 0.53 s (el H1), carga total 1.1 MB, de los cuales unos 625 KB son JS que con gzip baja a unos 200 KB.
+> - **QA del export** (`npm run build` → `out/`):
+>   - las 10 rutas son estáticas;
+>   - `/contacto` sin header ni footer también como `/contacto.html` o `/contacto/` (ruta normalizada en `SoloFueraDe`);
+>   - sin errores de consola, salvo la falta de credenciales de EmailJS en local.
+>
+> **Pendientes de lanzamiento:**
+> 1. Definir `NEXT_PUBLIC_SITE_URL` con el dominio real; hoy usa `https://www.example.com`.
+> 2. Configurar `NEXT_PUBLIC_EMAILJS_*` y probar un envío real del formulario.
+> 3. Reemplazar los `[PLACEHOLDER]` de `content/sitio.ts` (contacto, redes, descripción, razón social) y el texto legal del aviso de privacidad.
+> 4. Confirmar la licencia web de Apotek y Arboria.
+> 5. **Hosting:** si el servidor no resuelve `/contacto` → `contacto.html`, activar `trailingSlash: true` en `next.config.ts` o agregar una regla de reescritura.
+> 6. ~~Borrar `/guia-marca`~~ (hecho). Borrar las imágenes originales sin uso (`vestiNovia_h/v.webp`, `musacchio_h.webp`, unos 850 KB del deploy).
+
 - Open Graph con imagen de marca, imágenes optimizadas (`next/image`), Lighthouse y revisión responsive final.
 
 ---

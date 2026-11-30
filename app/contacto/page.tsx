@@ -6,7 +6,8 @@ import type { Metadata } from "next";
 import ContactForm from "../components/ContactForm";
 
 export const metadata: Metadata = {
-  title: "Evalúa mi negocio · Sinergia Studio",
+  title: "Evalúa mi negocio",
+  alternates: { canonical: "/contacto" },
   description: "Cuéntanos de tu marca en unos pasos y recibe una evaluación sin costo ni compromiso.",
 };
 

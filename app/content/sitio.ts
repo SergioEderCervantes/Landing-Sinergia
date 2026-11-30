@@ -9,6 +9,11 @@ export type Red = {
 
 export const SITIO = {
   nombre: "Sinergia Studio",
+  /** Dominio público. [PLACEHOLDER] Definir NEXT_PUBLIC_SITE_URL al publicar. */
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.example.com",
+  /** Descripción para buscadores y redes (≈150 caracteres). Borrador editable. */
+  seoDescripcion:
+    "Agencia de marketing y software en Aguascalientes. Estrategia, branding, contenido, campañas y desarrollo web para que tu marca conecte, crezca y venda.",
   lema: "De invisible a inolvidable",
   descripcion:
     "[PLACEHOLDER: 1–2 líneas sobre Sinergia. Ej.: Agencia de marketing y software en Aguascalientes. Estrategia, creatividad y tecnología para que tu marca conecte, crezca y venda.]",
