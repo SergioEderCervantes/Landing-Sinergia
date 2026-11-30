@@ -6,15 +6,17 @@
 import Image from "next/image";
 import type { Exito } from "../model/EXITO";
 import { Card, Pill } from "./ui";
+import Parallax from "./Parallax";
 
-type Props = { caso: Exito; index: number };
+/** oscuro: el caso va con tarjetas oscuras (cifras en blanco). */
+type Props = { caso: Exito; index: number; oscuro?: boolean };
 
 function Etiqueta({ children, tono = "subtle" }: { children: React.ReactNode; tono?: "subtle" | "pink" | "teal" }) {
   const color = tono === "pink" ? "text-shock-pink" : tono === "teal" ? "text-teal" : "text-subtle";
   return <h4 className={`text-xs font-bold uppercase tracking-[0.18em] ${color}`}>{children}</h4>;
 }
 
-export default function CaseStudyCard({ caso, index }: Props) {
+export default function CaseStudyCard({ caso, index, oscuro = false }: Props) {
   const invertido = index % 2 === 1;
   const n = String(index + 1).padStart(2, "0");
 
@@ -34,7 +36,7 @@ export default function CaseStudyCard({ caso, index }: Props) {
   return (
     <article aria-labelledby={`caso-${caso.slug}`} className="grid gap-3 sm:gap-4 lg:grid-cols-12">
       {/* 1 · Quién es y de dónde partió */}
-      <Card className={lado.intro}>
+      <Card interactive className={lado.intro}>
         <Pill variant="outline">
           Caso {n} · {caso.categoria}
         </Pill>
@@ -50,29 +52,32 @@ export default function CaseStudyCard({ caso, index }: Props) {
 
       {/* 2 · Imagen */}
       <Card padding="none" className={`relative aspect-[4/3] overflow-hidden sm:aspect-[16/10] lg:aspect-auto lg:min-h-[26rem] ${lado.imagen}`}>
-        <Image
-          src={caso.imagen.src}
-          alt={`Trabajo de Sinergia para ${caso.name}`}
-          fill
-          sizes="(min-width: 1024px) 58vw, (min-width: 640px) 90vw, 100vw"
-          className="object-cover"
-          style={{ objectPosition: caso.imagen.posicion ?? "50% 50%" }}
-        />
+        {/* Parallax: la imagen es 20% más alta que el marco y se desplaza dentro */}
+        <Parallax desde={-8} hasta={8} className="absolute inset-x-0 -inset-y-[10%]">
+          <Image
+            src={caso.imagen.src}
+            alt={`Trabajo de Sinergia para ${caso.name}`}
+            fill
+            sizes="(min-width: 1024px) 58vw, (min-width: 640px) 90vw, 100vw"
+            className="object-cover"
+            style={{ objectPosition: caso.imagen.posicion ?? "50% 50%" }}
+          />
+        </Parallax>
         <div aria-hidden className="absolute inset-0 bg-linear-to-t from-gunmetal/50 via-transparent to-transparent" />
       </Card>
 
       {/* 3 · Cifras grandes */}
       <div className={`grid grid-cols-2 gap-3 sm:gap-4 ${lado.metricas}`}>
         {caso.metricas.map((m) => (
-          <Card key={m.valor} variant="highlight" padding="sm" className="flex flex-col justify-between">
-            <p className="font-display text-[2.5rem] font-bold uppercase leading-none text-teal sm:text-5xl">{m.valor}</p>
-            <p className="mt-3 text-sm leading-snug text-lavender-web/80">{m.etiqueta}</p>
+          <Card key={m.valor} variant="highlight" padding="sm" interactive className="flex flex-col items-center justify-center text-center">
+            <p className={`font-display text-[2.5rem] font-bold uppercase leading-none sm:text-5xl ${oscuro ? "text-white" : "text-teal"}`}>{m.valor}</p>
+            <p className={`mt-3 text-sm leading-snug ${oscuro ? "text-white" : "text-lavender-web/80"}`}>{m.etiqueta}</p>
           </Card>
         ))}
       </div>
 
       {/* 4 · Qué hicimos */}
-      <Card className="lg:col-span-6 lg:row-start-3">
+      <Card interactive className="lg:col-span-6 lg:row-start-3">
         <Etiqueta tono="pink">La estrategia Sinergia</Etiqueta>
         <ul className="mt-4 space-y-2.5">
           {caso.services.map((s) => (
@@ -85,7 +90,7 @@ export default function CaseStudyCard({ caso, index }: Props) {
       </Card>
 
       {/* 5 · Logros */}
-      <Card className="lg:col-span-6 lg:row-start-3">
+      <Card interactive className="lg:col-span-6 lg:row-start-3">
         <Etiqueta tono="teal">Logros clave</Etiqueta>
         <ul className="mt-4 space-y-4">
           {caso.logros.map((l) => (

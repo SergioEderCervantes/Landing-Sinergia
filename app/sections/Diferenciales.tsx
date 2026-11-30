@@ -1,6 +1,6 @@
 // "No necesitas otra agencia, necesitas resultados" (M6). Pitch, diapositiva 7.
-// Sin colores planos: el manifiesto va en grande con sus frases clave en el
-// degradado teal → rosa, y los cuatro pilares son tarjetas oscuras con borde
+// Sin colores planos: el manifiesto va en grande con sus frases clave en
+// teal y rosa sólidos, y los cuatro pilares son tarjetas oscuras con borde
 // en degradado y brillos de fondo. Móvil primero: manifiesto arriba, pilares
 // en 1 columna (2 desde sm).
 
@@ -10,11 +10,12 @@ import { DIFERENCIALES } from "../content/inicio";
 
 const ICONOS = [LuTarget, LuSparkles, LuUsers, LuPuzzle];
 
-/** Convierte **texto** en un resaltado con el degradado de marca. */
+/** Convierte **texto** en un resaltado de color sólido, alternando teal y rosa. */
 function conResaltados(texto: string) {
+  let n = 0;
   return texto.split(/(\*\*[^*]+\*\*)/g).map((parte, i) =>
     parte.startsWith("**") ? (
-      <strong key={i} className="text-brand-gradient font-bold">
+      <strong key={i} className={`font-bold ${n++ % 2 === 0 ? "text-teal" : "text-shock-pink"}`}>
         {parte.slice(2, -2)}
       </strong>
     ) : (

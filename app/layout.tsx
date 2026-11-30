@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "./layout/Header";
 import Footer from "./layout/Footer";
 import SmoothScroll from "./components/SmoothScroll";
+import SoloFueraDe from "./layout/SoloFueraDe";
 
 // Display de marca (titulares, en mayúsculas). Es la letra del pitch deck.
 const apotek = localFont({
@@ -41,9 +42,14 @@ export default function RootLayout({
     <html lang="es-MX" className={`${apotek.variable} ${arboria.variable}`}>
       <body className="flex min-h-dvh flex-col font-sans antialiased">
         <SmoothScroll />
-        <Header />
+        {/* En /contacto solo se muestra el formulario: sin header ni footer */}
+        <SoloFueraDe rutas={["/contacto"]}>
+          <Header />
+        </SoloFueraDe>
         <div className="flex flex-1 flex-col">{children}</div>
-        <Footer />
+        <SoloFueraDe rutas={["/contacto"]}>
+          <Footer />
+        </SoloFueraDe>
       </body>
     </html>
   );

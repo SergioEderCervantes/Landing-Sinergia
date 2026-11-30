@@ -3,6 +3,7 @@
 // Móvil primero: 1 columna → 2 en sm → 4 en xl.
 
 import { LuChartNoAxesColumnIncreasing, LuCheck, LuCode, LuMegaphone, LuPenTool } from "react-icons/lu";
+import { BandaClara } from "../components/brand";
 import { Card, IconBadge, SectionHeader } from "../components/ui";
 import { SERVICIOS } from "../content/inicio";
 
@@ -16,7 +17,7 @@ const ICONOS = {
 export default function Servicios() {
   const { titulo } = SERVICIOS;
   return (
-    <section id="servicios" aria-labelledby="servicios-titulo" className="py-20 md:py-28">
+    <section id="servicios" aria-labelledby="servicios-titulo" className="pt-20 md:pt-28">
       <div className="container-brand">
         <SectionHeader
           id="servicios-titulo"
@@ -28,8 +29,12 @@ export default function Servicios() {
           }
           description={SERVICIOS.bajada}
         />
+      </div>
 
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 md:mt-16 lg:gap-5 xl:grid-cols-4">
+      {/* La mitad inferior de las tarjetas "se asienta" en una banda clara */}
+      <BandaClara as="div" tamano="inferior" tema={false} sentido="derecha" className="mt-12 md:mt-16">
+        <div className="container-brand">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:gap-5 xl:grid-cols-4">
           {SERVICIOS.items.map((s) => {
             const Icono = ICONOS[s.icono];
             return (
@@ -55,7 +60,8 @@ export default function Servicios() {
             );
           })}
         </ul>
-      </div>
+        </div>
+      </BandaClara>
     </section>
   );
 }

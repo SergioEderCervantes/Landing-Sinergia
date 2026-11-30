@@ -106,3 +106,11 @@ export const DIFERENCIALES = {
   manifiesto:
     "Creamos estrategias que combinan **creatividad fresca** con datos reales para que tu marca no solo se vea bien, sino que conecte, crezca y venda. **Somos un equipo cercano**, apasionado y joven que entiende cómo piensan las audiencias de hoy. Contigo no queremos likes vacíos: **queremos resultados que hagan que tu marca sea imposible de ignorar.**",
 } as const;
+
+/** Cierre de la página (pitch, diapositiva 8). */
+export const CTA_FINAL = {
+  titulo: { antes: "Hagamos que tu marca sea", destacado: "imposible de ignorar" },
+  pregunta: "¿Listo para el siguiente paso?",
+  subtitulo: "Creemos juntos tu próximo proyecto",
+  nota: "Evaluación sin costo ni compromiso. Si no podemos ayudarte, te lo decimos directo.",
+} as const;

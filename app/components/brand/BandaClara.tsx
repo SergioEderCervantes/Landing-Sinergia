@@ -2,14 +2,17 @@
 
 // Banda clara diagonal: un tramo de fondo en lavanda de marca, de borde a
 // borde y sin redondeo, con los bordes en diagonal y una cinta teal desfasada
-// detrás. Al hacer scroll la inclinación se suaviza (sin quedar plana), así la
-// banda "se mueve" con la página. Con prefers-reduced-motion queda fija.
+// detrás. Al hacer scroll la banda se inclina un poco (skewY) y sus fragmentos
+// hacen parallax; todo con transform, para no repintar en cada cuadro.
+// Con prefers-reduced-motion queda fija.
 //
 // Tamaños (para que el claro no domine la página):
 //  - "normal"    → envuelve un bloque con aire alrededor.
 //  - "compacta"  → envuelve un bloque corto (una fila de tarjetas, unos pasos).
 //  - "parcial"   → la banda ocupa solo la franja central del contenido; arriba
 //                  y abajo se ve el fondo oscuro. Para bloques altos (casos).
+//  - "inferior"  → la banda arranca a media altura y llega hasta abajo: el
+//                  final de un bloque "se asienta" sobre ella.
 //  - "cinta"     → solo decoración: una franja delgada entre secciones.
 // Dentro, todo usa el tema claro (.tema-claro en globals.css), salvo "cinta".
 
@@ -17,7 +20,7 @@ import { useRef, type CSSProperties, type ReactNode } from "react";
 import { ensureGsap, gsap, useGSAP } from "../../lib/gsapClient";
 import Fragmento from "./Fragmento";
 
-type Tamano = "normal" | "compacta" | "parcial" | "cinta";
+type Tamano = "normal" | "compacta" | "parcial" | "inferior" | "cinta";
 
 type BandaClaraProps = {
   children?: ReactNode;
@@ -58,6 +61,11 @@ const CONFIG: Record<Tamano, { inclinacion: string; padding: string; zona: strin
     padding: "py-10 md:py-14",
     zona: "inset-x-0 top-[22%] bottom-[22%]",
   },
+  inferior: {
+    inclinacion: "max(22px, 4vw)",
+    padding: "pb-[calc(max(22px,4vw)+6rem)] md:pb-[calc(max(22px,4vw)+8rem)]",
+    zona: "inset-x-0 top-[50%] bottom-0",
+  },
   cinta: {
     inclinacion: "max(14px, 2.5vw)",
     padding: "h-[calc(max(14px,2.5vw)+2.5rem)] md:h-[calc(max(14px,2.5vw)+3.5rem)]",
@@ -87,29 +95,40 @@ export default function BandaClara({
       ensureGsap();
       const el = ref.current;
       if (!el) return;
+      const capa = el.querySelector<HTMLElement>("[data-capa]");
+      const fragmentos = gsap.utils.toArray<HTMLElement>("[data-frag]", el);
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        // La diagonal se suaviza mientras la banda cruza la pantalla, pero
-        // nunca llega a quedar plana (0.5 sería horizontal).
-        gsap.fromTo(
-          el,
-          { "--t": alto },
-          {
-            "--t": alto === 1 ? 0.72 : 0.28,
-            ease: "none",
-            scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.8 },
-          },
-        );
+        const st = { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.6 };
+        // Movimiento con transform (lo resuelve la GPU, sin repintar): la banda
+        // se inclina un poco al pasar. El recorte (clip-path) no cambia.
+        if (capa) {
+          gsap.fromTo(
+            capa,
+            { skewY: alto === 1 ? 1.4 : -1.4 },
+            { skewY: alto === 1 ? -0.6 : 0.6, ease: "none", scrollTrigger: st },
+          );
+        }
+        // Parallax: los fragmentos se desplazan más lento que la página
+        fragmentos.forEach((f, n) => {
+          gsap.fromTo(f, { yPercent: n % 2 ? -25 : 25 }, { yPercent: n % 2 ? 25 : -25, ease: "none", scrollTrigger: st });
+        });
       });
       return () => mm.revert();
     },
     { scope: ref },
   );
 
-  // --t va de 0 a 1: a la izquierda baja lo que a la derecha sube.
+  // Recorte fijo: --t = 1 → la esquina izquierda baja; 0 → la derecha.
   const forma =
     `polygon(0 calc(var(--i) * var(--t)), 100% calc(var(--i) * (1 - var(--t))), ` +
     `100% calc(100% - var(--i) * var(--t)), 0 calc(100% - var(--i) * (1 - var(--t))))`;
+
+  // Brillos con degradados radiales en vez de blur: no cuestan al hacer scroll.
+  const brillos =
+    "radial-gradient(60% 55% at 92% 8%, rgb(71 191 215 / 0.28), transparent 70%), " +
+    "radial-gradient(45% 50% at 5% 95%, rgb(252 43 182 / 0.12), transparent 70%), " +
+    "linear-gradient(135deg, var(--banda-a), var(--banda-b) 50%, var(--banda-c))";
 
   return (
     <Tag
@@ -121,34 +140,26 @@ export default function BandaClara({
       className={`${decorativa || !tema ? "" : RANGO[rango].tema} relative isolate ${sinPadding ? "" : cfg.padding} ${className}`}
     >
       <div aria-hidden className={`pointer-events-none absolute -z-10 ${cfg.zona} ${RANGO[rango].fondo}`}>
-        {/* Cinta teal detrás, desfasada unos px: efecto de banda doble */}
-        <div
-          className="absolute inset-x-0 -inset-y-2 bg-[var(--teal-marca)]"
-          style={{ clipPath: forma, transform: "translateY(8px)" }}
-        />
-        {/* Banda: lavanda de marca → tinte teal, brillos, halftone y fragmentos */}
-        <div
-          className="absolute inset-0 overflow-hidden bg-linear-to-br from-[var(--banda-a)] via-[var(--banda-b)] to-[var(--banda-c)]"
-          style={{ clipPath: forma }}
-        >
-          <div className="absolute -top-32 -right-24 size-[24rem] rounded-full bg-[var(--teal-marca)]/25 blur-3xl md:size-[36rem]" />
-          <div className="absolute -bottom-40 -left-24 size-72 rounded-full bg-[var(--pink-marca)]/12 blur-3xl md:size-[28rem]" />
-          <div className="bg-halftone-oscuro absolute inset-0" />
-          {!decorativa && (
-            <>
-              <Fragmento
-                giro={90}
-                color="var(--teal-marca)"
-                className="absolute top-[12%] -right-10 h-32 opacity-25 md:-right-6 md:h-52"
-              />
-              <Fragmento
-                giro={270}
-                reflejo
-                color="var(--pink-marca)"
-                className="absolute bottom-[10%] -left-8 h-24 opacity-15 md:h-36"
-              />
-            </>
-          )}
+        <div data-capa className="absolute inset-0 will-change-transform">
+          {/* Cinta teal detrás, desfasada unos px: efecto de banda doble */}
+          <div
+            className="absolute inset-x-0 -inset-y-2 bg-[var(--teal-marca)]"
+            style={{ clipPath: forma, transform: "translateY(8px)" }}
+          />
+          {/* Banda: lavanda de marca → tinte teal, brillos, halftone y fragmentos */}
+          <div className="absolute inset-0 overflow-hidden" style={{ clipPath: forma, backgroundImage: brillos }}>
+            <div className="bg-halftone-oscuro absolute inset-0" />
+            {!decorativa && (
+              <>
+                <div data-frag className="absolute top-[12%] -right-10 md:-right-6">
+                  <Fragmento giro={90} color="var(--teal-marca)" className="h-32 opacity-25 md:h-52" />
+                </div>
+                <div data-frag className="absolute bottom-[10%] -left-8">
+                  <Fragmento giro={270} reflejo color="var(--pink-marca)" className="h-24 opacity-15 md:h-36" />
+                </div>
+              </>
+            )}
+          </div>
         </div>
       </div>
       {children}

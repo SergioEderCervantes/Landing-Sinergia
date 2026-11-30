@@ -250,13 +250,41 @@ Cada módulo se cierra viéndolo en el navegador a 375 px y a 1440 px.
 - Usar las pills del pitch ("Estrategia que convierte", "Creatividad fresca", "Equipo cercano", "Soluciones a medida").
 - Servicios con íconos de marca.
 
-### M7 · CTA final y flujo "Evalúa mi negocio"
+### M7 · CTA final y flujo "Evalúa mi negocio" — ✅ hecho (2026-11-29)
+> **Resultado:**
+> - **`sections/CtaFinal.tsx`** reemplaza a `EvaluacionGratuita`. Es la última diapositiva del pitch, sobre una `BandaClara`, para separar "Por qué Sinergia" y el footer (ambos oscuros) sin saturar.
+>   - Contenido: "Hagamos que tu marca sea *imposible de ignorar*", "¿Listo para el siguiente paso?" entre fragmentos rosa y "Creemos juntos tu próximo proyecto".
+>   - Acciones: CTA principal + WhatsApp.
+> - **Servicios:** banda `tamano="inferior"`. La mitad baja de las tarjetas se asienta sobre una banda clara, con las tarjetas oscuras (`tema={false}`).
+> - **`components/ContactForm.tsx`** reescrito, sin GSAP (transiciones CSS):
+>   - **Interacción:** una pregunta a la vez con barra de progreso tricolor y errores en línea con `aria-live` (adiós `alert()`).
+>   - **Opciones tocables:** presupuesto en rangos y "¿cómo nos encontraste?". Al elegir, avanza solo.
+>   - **Pasos opcionales:** el botón dice "Omitir".
+>   - **Envío:** aviso de privacidad en el último paso, pantalla de éxito con WhatsApp y error de envío en línea.
+>   - **Datos personales:** se quitaron los `console.table` y `console.log` que exponían la información en la consola.
+> - **`/contacto`:** **solo el formulario**, sin header, footer ni decoraciones (`layout/SoloFueraDe.tsx` los oculta en esa ruta). Para salir, el primer paso tiene "Regresar". Lleva metadata propia.
+> - El lint de todo el proyecto queda sin errores ni advertencias.
+>
+> ⚠️ **No se probó el envío real:** faltan las variables `NEXT_PUBLIC_EMAILJS_*` en local. Hay que probarlo con las credenciales reales antes de lanzar.
+
 - CTA final "Hagamos que tu marca sea imposible de ignorar".
 - Formulario:
   - Misma piel de marca y errores en línea en lugar de `alert()`.
   - Presupuesto en rangos, select propio y aviso de privacidad.
   - Pantalla de éxito con un siguiente paso (WhatsApp o agenda).
   - Que el tiempo prometido sea real.
+
+### Ajustes de rendimiento y efectos (2026-11-29)
+> - **Quitado** el CTA "¿Quieres que tu marca sea el próximo caso?" del final de Casos.
+> - **Rendimiento:**
+>   - Las bandas ya no animan su `clip-path`, que repintaba la banda y sus brillos con blur en cada cuadro. Ahora el recorte es fijo y el movimiento es un `skewY` por `transform` (GPU).
+>   - Los brillos de las bandas pasan de `blur-3xl` a degradados radiales.
+>   - El header perdió el `backdrop-blur` (ahora fondo 95 % opaco).
+>   - Medido: scroll por Casos a 60 fps estables (mediana 16.7 ms, máx. 17.1 ms, 0 cuadros lentos).
+> - **Hover de tarjetas sin salto:** la utilidad `borde-pintado` dibuja el borde con un trazo teal → rosa (`@property --borde` + `conic-gradient` con máscara).
+>   - Aplica a toda `Card interactive`: Problema, Servicios y las tarjetas de texto de los Casos.
+>   - En táctil el borde se pinta al entrar la tarjeta en pantalla (`data-en-vista`, en `SmoothScroll.tsx`).
+> - **Parallax** (`components/Parallax.tsx`, solo `transform`, se apaga con movimiento reducido): imágenes de los casos, isotipo del hero y fragmentos de las bandas.
 
 ### M8 · Movimiento y accesibilidad
 - Un criterio de animación común (duraciones y *easings*). Todo se apaga con `prefers-reduced-motion`.

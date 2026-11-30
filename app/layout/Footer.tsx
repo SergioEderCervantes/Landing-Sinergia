@@ -6,7 +6,6 @@ import Link from "next/link";
 import { FaWhatsapp } from "react-icons/fa6";
 import { LuMail, LuMapPin } from "react-icons/lu";
 import { Fragmento } from "../components/brand";
-import { Button } from "../components/ui";
 import { SITIO } from "../content/sitio";
 import RedesSociales from "./RedesSociales";
 
@@ -19,38 +18,36 @@ function Columna({ titulo, children }: { titulo: string; children: React.ReactNo
   );
 }
 
+// Móvil: 40 px de alto y texto de 15 px para que el footer no se alargue.
 const enlace =
-  "inline-flex min-h-11 items-center gap-2.5 text-base text-lavender-web/85 transition-colors hover:text-teal md:min-h-9";
+  "inline-flex min-h-10 items-center gap-2.5 text-[15px] text-lavender-web/85 transition-colors hover:text-teal md:min-h-9 md:text-base";
 
 export default function Footer() {
   const year = new Date().getFullYear();
   const { contacto } = SITIO;
 
   return (
-    <footer className="relative mt-16 overflow-hidden border-t border-line bg-gunmetal pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+    <footer className="relative mt-10 overflow-hidden md:mt-16 border-t border-line bg-gunmetal pb-[max(1.5rem,env(safe-area-inset-bottom))]">
       <div aria-hidden className="bg-brand-line absolute inset-x-0 top-0 h-px opacity-70" />
       <Fragmento
         giro={90}
         className="pointer-events-none absolute -right-16 -bottom-20 h-72 text-deep/70 md:-right-10 md:h-96"
       />
 
-      <div className="container-brand relative grid gap-10 pt-14 pb-10 md:grid-cols-12 md:gap-8 md:pt-20">
+      <div className="container-brand relative grid grid-cols-2 gap-x-6 gap-y-8 pt-10 pb-8 md:grid-cols-12 md:gap-8 md:pt-20 md:pb-10">
         {/* Marca */}
-        <div className="md:col-span-5">
+        <div className="col-span-2 md:col-span-5">
           <Link href="/" aria-label={`${SITIO.nombre}, inicio`} className="inline-block rounded-md">
-            <Image src="/logos/logotipo_blanco.svg" alt="" width={1080} height={303} className="h-9 w-auto" />
+            <Image src="/logos/logotipo_blanco.svg" alt="" width={1080} height={303} className="h-8 w-auto md:h-9" />
           </Link>
-          <p className="mt-5 font-display text-2xl font-bold uppercase leading-none text-teal">{SITIO.lema}</p>
-          <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">{SITIO.descripcion}</p>
-          <Button href={SITIO.cta.href} arrow className="mt-6">
-            {SITIO.cta.label}
-          </Button>
+          <p className="mt-4 hidden max-w-sm text-sm leading-relaxed text-muted md:block">{SITIO.descripcion}</p>
         </div>
 
         {/* Navegación */}
-        <div className="md:col-span-2">
+        <div className="col-span-2 md:col-span-2">
           <Columna titulo="Explora">
-            <ul>
+            {/* Móvil: 2 columnas para ahorrar altura; escritorio: lista */}
+            <ul className="grid grid-cols-2 gap-x-6 md:block">
               {SITIO.nav.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className={enlace}>
@@ -68,7 +65,7 @@ export default function Footer() {
         </div>
 
         {/* Contacto */}
-        <div className="md:col-span-5">
+        <div className="col-span-2 md:col-span-5">
           <Columna titulo="Contacto">
             <ul>
               <li>
@@ -83,23 +80,30 @@ export default function Footer() {
                   {contacto.email}
                 </a>
               </li>
-              <li className="flex min-h-11 items-center gap-2.5 text-base text-lavender-web/85 md:min-h-9">
+              <li className="flex min-h-10 items-center gap-2.5 text-[15px] text-lavender-web/85 md:min-h-9 md:text-base">
                 <LuMapPin aria-hidden className="size-5 shrink-0 text-teal" />
                 {contacto.ubicacion}
               </li>
               <li className="pl-[30px] text-sm text-subtle">{contacto.horario}</li>
             </ul>
-            <RedesSociales className="mt-5" />
+            <RedesSociales className="mt-5 hidden md:flex" />
+          </Columna>
+        </div>
+
+        {/* Redes en móvil: una sola hilera, debajo del contacto */}
+        <div className="col-span-2 md:hidden">
+          <Columna titulo="Síguenos">
+            <RedesSociales className="flex-nowrap" />
           </Columna>
         </div>
       </div>
 
       <div className="container-brand relative">
-        <div className="flex flex-col gap-3 border-t border-line pt-6 text-sm text-subtle sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center justify-between gap-3 border-t border-line pt-4 text-xs text-subtle md:pt-6 md:text-sm">
           <p>
-            © {year} {SITIO.nombre}. Todos los derechos reservados.
+            © {year} {SITIO.nombre}<span className="hidden sm:inline">. Todos los derechos reservados</span>.
           </p>
-          <Link href={SITIO.legal.avisoPrivacidad} className="inline-flex min-h-11 items-center hover:text-teal sm:min-h-0">
+          <Link href={SITIO.legal.avisoPrivacidad} className="inline-flex min-h-10 shrink-0 items-center hover:text-teal md:min-h-0">
             Aviso de privacidad
           </Link>
         </div>

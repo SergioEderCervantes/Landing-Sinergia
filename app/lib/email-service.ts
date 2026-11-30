@@ -54,7 +54,6 @@ class EmailJsServive implements EmailService {
       if (response.status !== 200) {
         throw new Error("Email send failed");
       }
-      console.log("Formulario mandado con exito ");
     } catch (error) {
       console.error("EmailJS Error:", error);
       throw new Error("No pudimos enviar tu mensaje. Intenta de nuevo.");

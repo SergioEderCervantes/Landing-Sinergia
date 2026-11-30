@@ -10,7 +10,6 @@
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { LuMenu, LuX } from "react-icons/lu";
 import { FaWhatsapp } from "react-icons/fa6";
 import { Button } from "../components/ui";
 import { SITIO } from "../content/sitio";
@@ -62,7 +61,9 @@ export default function Header() {
       <header
         className={[
           "fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-[background-color,border-color] duration-500 ease-brand",
-          solid ? "border-b border-white/10 bg-gunmetal/90 backdrop-blur-md" : "border-b border-transparent",
+          // Fondo casi opaco sin backdrop-blur: el desenfoque se recalcula en cada
+          // cuadro del scroll y era de lo más caro de la página.
+          solid ? "border-b border-white/10 bg-gunmetal/95" : "border-b border-transparent",
         ].join(" ")}
       >
         <div className="container-brand flex h-16 items-center justify-between gap-4 md:h-20">
@@ -106,9 +107,33 @@ export default function Header() {
               aria-controls="menu-movil"
               aria-label={open ? "Cerrar menú" : "Abrir menú"}
               onClick={() => setOpen((v) => !v)}
-              className="-mr-2 inline-flex size-11 items-center justify-center rounded-ui text-lavender-web transition-colors hover:text-teal md:hidden"
+              className="group/burger -mr-2 inline-flex size-11 items-center justify-center rounded-ui text-lavender-web transition-colors hover:text-teal md:hidden"
             >
-              {open ? <LuX className="size-7" /> : <LuMenu className="size-7" />}
+              {/* Hamburguesa → X: las líneas de arriba y abajo se juntan al centro
+                  y giran; la del medio se encoge. La de abajo es más corta y en
+                  rosa, como acento de marca, y se estira al abrir. */}
+              <span aria-hidden className="relative block h-4 w-6">
+                <span
+                  className={[
+                    "absolute left-0 h-0.5 w-6 rounded-full bg-current transition-[top,transform] duration-300 ease-brand",
+                    open ? "top-[7px] rotate-45 [transition-delay:0ms,150ms]" : "top-0 [transition-delay:150ms,0ms]",
+                  ].join(" ")}
+                />
+                <span
+                  className={[
+                    "absolute left-0 top-[7px] h-0.5 w-6 origin-right rounded-full bg-current transition-[transform,opacity] duration-200 ease-brand",
+                    open ? "scale-x-0 opacity-0" : "scale-x-100 opacity-100 delay-150",
+                  ].join(" ")}
+                />
+                <span
+                  className={[
+                    "absolute right-0 h-0.5 rounded-full transition-[top,transform,width,background-color] duration-300 ease-brand",
+                    open
+                      ? "top-[7px] w-6 -rotate-45 bg-current [transition-delay:0ms,150ms,0ms,0ms]"
+                      : "top-[14px] w-4 bg-[var(--pink-marca)] [transition-delay:150ms,0ms,0ms,0ms]",
+                  ].join(" ")}
+                />
+              </span>
             </button>
           </div>
         </div>

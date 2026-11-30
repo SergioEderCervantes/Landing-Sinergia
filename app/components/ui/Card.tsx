@@ -22,7 +22,7 @@ type CardProps = HTMLAttributes<HTMLElement> & {
 };
 
 const variants: Record<Variant, string> = {
-  surface: "bg-surface border border-line text-lavender-web shadow-card",
+  surface: "card-textura bg-surface border border-line text-lavender-web shadow-card",
   // Opaca (mezcla con la superficie) para que funcione sobre cualquier fondo
   highlight: "bg-[color-mix(in_oklab,var(--teal)_12%,var(--surface))] border border-teal/30 text-lavender-web",
   light: "bg-white border-[6px] border-teal text-gunmetal shadow-teal",
@@ -36,11 +36,13 @@ const paddings: Record<Padding, string> = {
   lg: "p-6 sm:p-8 lg:p-10",
 };
 
+// Hover sin saltos: el borde se pinta con el degradado de marca (borde-pintado
+// en globals.css) y el fondo se aclara un poco.
 const interactiveByVariant: Record<Variant, string> = {
-  surface: "hover:border-teal/50 hover:bg-surface-2 hover:-translate-y-1",
-  highlight: "hover:border-teal/60 hover:-translate-y-1",
-  light: "hover:-translate-y-1 hover:border-shock-pink",
-  outline: "hover:border-teal/60 hover:bg-surface",
+  surface: "borde-pintado hover:bg-surface-2",
+  highlight: "borde-pintado",
+  light: "borde-pintado",
+  outline: "borde-pintado hover:bg-surface",
 };
 
 export function Card({
@@ -55,7 +57,7 @@ export function Card({
   return (
     <Tag
       className={cn(
-        "relative rounded-card transition-[transform,background-color,border-color] duration-300 ease-brand",
+        "relative rounded-card transition-[background-color,border-color] duration-300 ease-brand",
         variants[variant],
         paddings[padding],
         interactive && interactiveByVariant[variant],

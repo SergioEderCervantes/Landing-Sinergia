@@ -3,13 +3,12 @@
 
 import CaseStudyCard from "../components/CaseStudyCard";
 import { BandaClara } from "../components/brand";
-import { Button, SectionHeader } from "../components/ui";
-import { SITIO } from "../content/sitio";
+import { SectionHeader } from "../components/ui";
 import { CASOS } from "../model/EXITO";
 
 export default function CasosSistema() {
   return (
-    <section id="casos" aria-labelledby="casos-titulo" className="pt-20 pb-20 md:pt-28 md:pb-28">
+    <section id="casos" aria-labelledby="casos-titulo" className="pt-20 pb-8 md:pt-28 md:pb-12">
       <div className="container-brand">
         <SectionHeader
           id="casos-titulo"
@@ -37,17 +36,10 @@ export default function CasosSistema() {
             className="py-12 md:py-16"
           >
             <div className="container-brand">
-              <CaseStudyCard caso={caso} index={i} />
+              <CaseStudyCard caso={caso} index={i} oscuro={i % 2 === 1} />
             </div>
           </BandaClara>
         ))}
-      </div>
-
-      <div className="container-brand mt-14 flex flex-col items-center gap-3 text-center md:mt-20">
-        <p className="text-muted">¿Quieres que tu marca sea el próximo caso?</p>
-        <Button href={SITIO.cta.href} size="lg" arrow>
-          {SITIO.cta.label}
-        </Button>
       </div>
     </section>
   );

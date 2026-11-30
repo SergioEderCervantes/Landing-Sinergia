@@ -8,6 +8,7 @@
 // (p. ej. el menú móvil).
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { ensureGsap, gsap, ScrollTrigger } from "../lib/gsapClient";
@@ -42,6 +43,26 @@ export default function SmoothScroll() {
       lenis.destroy();
     };
   }, []);
+
+  // En táctil no hay hover: el borde de las tarjetas (.borde-pintado) se pinta
+  // cuando la tarjeta entra en pantalla. Se vuelve a buscar al cambiar de página.
+  const pathname = usePathname();
+  useEffect(() => {
+    if (!window.matchMedia("(hover: none)").matches) return;
+    const io = new IntersectionObserver(
+      (entradas) => {
+        for (const e of entradas) {
+          if (e.isIntersecting) {
+            (e.target as HTMLElement).dataset.enVista = "";
+            io.unobserve(e.target);
+          }
+        }
+      },
+      { threshold: 0.6 },
+    );
+    document.querySelectorAll(".borde-pintado").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [pathname]);
 
   return null;
 }

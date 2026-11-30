@@ -4,7 +4,7 @@ import Servicios from "./sections/Servicios";
 import Proceso from "./sections/Proceso";
 import CasosSistema from "./sections/CasosSistema";
 import Diferenciales from "./sections/Diferenciales";
-import EvaluacionGratuita from "./sections/EvaluacionGratuita";
+import CtaFinal from "./sections/CtaFinal";
 
 // Recorrido: promesa → problema → solución (servicios) → cómo → prueba (casos)
 // → por qué nosotros → acción.
@@ -19,7 +19,7 @@ export default function Home() {
       <Proceso />
       <CasosSistema />
       <Diferenciales />
-      <EvaluacionGratuita />
+      <CtaFinal />
     </main>
   );
 }

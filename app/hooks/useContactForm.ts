@@ -15,7 +15,6 @@ export function useContactForm() {
 
     try {
       // Map component keys to ContactFormData keys
-      console.table(rawValues)
       const data: ContactFormData = {
         name: rawValues.name || '',
         email: rawValues.email || '',
@@ -26,7 +25,6 @@ export function useContactForm() {
         source: rawValues.source || '',
         vertical: 'default',
       };
-      console.table(data)
       await emailService.sendContactForm(data);
       setStatus('success');
       return true;
