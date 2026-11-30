@@ -18,7 +18,10 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
-} 
+  /* Tipografías de marca: Apotek (display) y Arboria (texto) */
+  --font-display: var(--font-apotek), "Arial Narrow", system-ui, sans-serif;
+  --font-sans: var(--font-arboria), system-ui, sans-serif;
+}
 
 @media (prefers-color-scheme: dark){
   :root{

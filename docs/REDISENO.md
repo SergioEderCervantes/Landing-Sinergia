@@ -1,0 +1,168 @@
+# Rediseño de la landing — Sinergia Studio
+
+Plan por módulos. Se avanza uno a la vez, se revisa en el navegador y se ajusta antes de pasar al siguiente.
+
+**Fuentes:** `SINERGIA BRANDBOARD.pdf`, `PITCH DECK SINERGIA.pdf`, el código actual (rama `main`) y las notas de diseño del portafolio, usadas como método y no como estilo.
+
+**Objetivo:** que la web se sienta como el pitch deck: **fresca, segura, confiable y profesional**. Debe usar los colores, la tipografía y las formas de la marca, con un solo lenguaje visual en toda la página.
+
+---
+
+## 1. Lo que dice la marca
+
+### Paleta (brandboard)
+| Rol | Color | Hex | Uso |
+|---|---|---|---|
+| Base | Gunmetal | `#022B3A` | Fondo dominante y texto sobre claro |
+| Texto claro | Lavender | `#E1E5F2` | Texto sobre gunmetal (en vez de blanco puro) |
+| Acento 1 | Teal | `#47BFD7` | Titulares destacados, íconos, líneas, datos |
+| Acento 2 | Shock pink | `#FC2BB6` | CTA, números de paso, énfasis puntual |
+| Superficie | Blanco | `#FFFFFF` | Tarjetas claras sobre fondo oscuro (como en el pitch) |
+
+En el pitch, el teal es el acento "frío" (titulares, datos) y el rosa es el "caliente" (acciones y números). El fondo nunca es negro: es gunmetal con un degradado suave hacia `#1F4250` en las esquinas y una textura de puntos (halftone).
+
+### Tipografía
+- **Display:** una grotesca cuadrada y pesada, en mayúsculas para titulares ("PITCH DECK", "SOMOS SINERGIA"). Es la misma familia del logotipo. ⚠️ **Falta confirmar el nombre y los archivos.**
+- **Texto:** una sans geométrica redonda ("Combinamos creatividad…"). El código menciona **Arboria**, que también es la letra de "studio" en el logo. ⚠️ **Falta confirmar la licencia web.**
+- Hoy la web usa Inter y Geist. No es ninguna de las dos de la marca.
+
+### Formas y recursos gráficos
+- **Isotipo** (dos piezas tipo rompecabezas) y sus **fragmentos sueltos** en teal, rosa y gunmetal, usados como acentos y como patrón de fondo.
+- **Marcos con muescas:** el borde redondeado con escalones de las diapositivas, en línea rosa o en degradado teal→rosa.
+- **Forma "hueso":** las muestras de color del brandboard tienen una muesca central. Sirve para pills y botones.
+- **Íconos** de línea gruesa en gunmetal con contorno teal (corazón, comentario, enviar, guardar).
+- **Números de paso** en recuadros rosa ligeramente girados (diapositiva "¿Cómo lo hacemos?").
+- **Etiquetas** en pills alternando rosa y teal (diapositiva "No necesitas otra agencia").
+
+### Voz (pitch)
+- Lema: **"De invisible a inolvidable"**.
+- Promesa: "Ayudamos a marcas a crecer con comunicación auténtica y efectiva".
+- Cierre: "Hagamos que tu marca sea imposible de ignorar".
+- Tono: joven, cercano y directo ("no hacemos likes vacíos, hacemos resultados").
+- Servicios: Marketing digital · Branding y diseño · Estrategia y datos · Web y automatizaciones.
+- Proceso: Escuchamos → Diseñamos la estrategia → Creamos y ejecutamos → Analizamos y optimizamos.
+
+---
+
+## 2. Diagnóstico: incoherencias actuales
+
+### Color
+1. **El hero usa negro `#0A0A0A` y el teal genérico de Tailwind** (`teal-400/500`, `#14B8A6`) en partículas, brillos y en la palabra "predecible". No es el teal de la marca y el negro no es gunmetal.
+2. **El fondo de la página depende del tema del sistema operativo.** `main` va de blanco a teal en modo claro, pero los textos son blancos o lavanda. En modo claro casi todo queda ilegible. En modo oscuro va de negro a gunmetal.
+3. **Grises neutros de Tailwind** (`gray-400/500/600`) en lugar de lavanda con opacidad. El subtítulo de Casos (`text-gray-600`) casi no se ve sobre el fondo oscuro.
+4. El rosa aparece en muchos sitios a la vez (borde hover, línea de pasos, CTA, etiquetas, barras) y pierde fuerza como color de acción.
+
+### Tipografía
+5. No se usan las tipografías de la marca. Los titulares van en Inter bold, en minúsculas y en tamaño medio, sin la fuerza del display en mayúsculas del pitch.
+6. Las escalas varían de sección a sección (`text-3xl/4xl` en casi todas, `text-5xl` en el hero) sin una jerarquía definida.
+
+### Tarjetas (la queja principal)
+Hay **cuatro lenguajes de tarjeta distintos**:
+
+| Sección | Estilo |
+|---|---|
+| Problemática | Vidrio, luz que sigue al cursor, borde rosa en hover, `rounded-xl`; todo el párrafo se pinta de teal en hover |
+| Casos | Bento `rounded-3xl` `white/5`, una caja `teal/10`, etiqueta "ESTADO: CRÍTICO" en monoespaciada |
+| Para quién | Caja `rounded-3xl` con borde `teal/20` |
+| Antes / Después | Tarjeta partida con resplandor radial |
+
+Cambian los radios, los bordes, los fondos y los hovers. No se parecen a ninguna tarjeta del pitch: blancas con borde teal grueso, o pills de color sólido.
+
+### Botones y CTA
+7. Hay tres estilos de botón: blanco con hover teal, rosa forzado con `className` y blanco `rounded-full` en el header. Los radios son `xl`, `lg` y `full`.
+8. Hay **cuatro textos de CTA para la misma acción:** "Evalúa mi negocio", "Iniciar Diagnóstico de Viabilidad", "Quiero el sistema →" y "Agendar evaluación gratuita".
+9. Hay dos headers: `layout/Header.tsx`, usado en /contacto, y otro dentro de `Hero.tsx`. Uno dice "Evalua" y el otro "Evalúa".
+
+### Mensaje y confianza
+10. **La landing y el pitch cuentan historias distintas.** La landing vende un "sistema de ventas / citas calificadas" (performance y WhatsApp). El pitch vende una "agencia creativa: de invisible a inolvidable". Hay que decidir el posicionamiento (ver §4).
+11. **Afirmaciones que restan confianza:**
+    - "+127 negocios ya tienen su sistema activo" usa avatares falsos de colores.
+    - "Solo toma 45 segundos" no cuadra con un formulario de 7 pasos.
+12. Las cifras fuertes de los casos (+258 % de alcance, +118 % de actividad, costo por mensaje menor a 1 USD) están escondidas en texto chico. Además, "Impacto real" repite los mismos títulos que "Logros clave".
+13. **No hay footer:** faltan correo, WhatsApp, redes, ubicación y **aviso de privacidad**. Este último es obligatorio en México porque el formulario recoge datos personales. La navegación está comentada.
+
+### Técnico y accesibilidad
+14. El título es "Create Next App", `lang="en"` y no hay descripción ni imagen para compartir (Open Graph).
+15. No respeta `prefers-reduced-motion`. Las partículas y el *shimmer* corren siempre.
+16. El formulario usa `alert()` para el éxito y el error, no muestra por qué no se puede avanzar y usa un `<select>` nativo.
+17. Hay código muerto: `components/HeroLogo.tsx`, `ComparisonColumn.tsx` y `QualificationColumn.tsx`.
+
+### Lo que sí funciona (se conserva)
+- **Tarjetas de casos de éxito:** la estructura bento (situación → imagen → impacto → estrategia) es buena. Se rediseña la piel, no la idea.
+- **Flujo "Evalúa mi negocio":** un paso a la vez, con barra de progreso y transiciones. Se pule, no se reemplaza.
+- La línea de proceso que avanza con el scroll en "El Sistema Sinergia".
+- La estructura general de la página: problema → sistema → prueba → para quién → CTA.
+
+---
+
+## 3. Módulos
+
+Cada módulo se cierra viéndolo en el navegador a 375 px y a 1440 px.
+
+### M0 · Fundamentos de marca *(bloquea todo lo demás)*
+- Tokens en `globals.css`: paleta completa, lavanda con opacidades para textos secundarios, radios, sombras y degradados del pitch.
+- **Una sola apariencia oscura (gunmetal), sin depender del tema del sistema.**
+- Tipografías de marca con `next/font/local` (display + texto), con su escala de títulos y texto.
+- Recursos SVG: isotipo, fragmentos, marco con muescas y textura halftone como componentes reutilizables.
+- Corregir metadata, `lang="es-MX"` y favicon con el isotipo.
+
+### M1 · Sistema de componentes
+- `Button` con 3 variantes reales: **primario rosa** (acción), **secundario contorno lavanda** y **enlace**. Un solo radio y estados de hover, foco y deshabilitado.
+- `Card`: **una familia** con variantes (`surface` oscura, `highlight` teal y `light` blanca con borde teal como en el pitch) que comparten radio, borde, padding y hover.
+- `SectionHeader`: eyebrow + título display + bajada. Reemplaza los encabezados hechos a mano.
+- `Pill` / `Badge` (forma hueso), `StepNumber` (recuadro rosa girado) e `Icon` (estilo del brandboard).
+- Borrar componentes muertos.
+
+### M2 · Header y footer
+- Un solo header sticky (logo + 3–4 anclas + CTA), con menú móvil.
+- Footer nuevo: lema, contacto (correo/WhatsApp), redes, ubicación (Aguascalientes) y aviso de privacidad.
+
+### M3 · Hero
+- Fondo gunmetal con halftone y el isotipo animado (las piezas encajando = "sinergia").
+- Titular display en mayúsculas con una palabra en teal. El texto depende de la decisión de posicionamiento.
+- Un CTA rosa y una línea de confianza **real** (logos de clientes o una cifra verificable).
+
+### M4 · Problema y proceso
+- Tarjetas de problema con la nueva `Card`. El hover se limita a un detalle (borde o ícono), no a todo el texto.
+- Proceso en 4 pasos como en el pitch ("Escuchamos → … → Optimizamos") con `StepNumber`, conservando la línea que avanza con el scroll.
+
+### M5 · Casos de éxito
+- Mismo bento, con la piel nueva.
+- **Cifras grandes** en display (+258 %, +118 %, <1 USD).
+- Sin la duplicación impacto/logros y sin "ESTADO: CRÍTICO".
+- Imágenes con marco de marca y un testimonio si el cliente lo aprueba (ya hay textos comentados en `EXITO.ts`).
+
+### M6 · Diferenciales, antes/después y para quién
+- Consolidar "Lo que cambia", "Para quién" y "Qué incluye", que hoy repiten ideas, en dos secciones claras.
+- Usar las pills del pitch ("Estrategia que convierte", "Creatividad fresca", "Equipo cercano", "Soluciones a medida").
+- Servicios con íconos de marca.
+
+### M7 · CTA final y flujo "Evalúa mi negocio"
+- CTA final "Hagamos que tu marca sea imposible de ignorar".
+- Formulario:
+  - Misma piel de marca y errores en línea en lugar de `alert()`.
+  - Presupuesto en rangos, select propio y aviso de privacidad.
+  - Pantalla de éxito con un siguiente paso (WhatsApp o agenda).
+  - Que el tiempo prometido sea real.
+
+### M8 · Movimiento y accesibilidad
+- Un criterio de animación común (duraciones y *easings*). Todo se apaga con `prefers-reduced-motion`.
+- Foco visible en marca, contraste AA y orden de tabulación.
+
+### M9 · SEO, rendimiento y QA
+- Open Graph con imagen de marca, imágenes optimizadas (`next/image`), Lighthouse y revisión responsive final.
+
+---
+
+## 4. Decisiones
+
+### Tomadas (2026-11-29)
+1. **Posicionamiento: la agencia completa.** Sinergia es una agencia de marketing que además crea sistemas de software para sus clientes. La landing presenta los cuatro servicios del pitch: marketing digital, branding y diseño, estrategia y datos, y aplicaciones web y automatizaciones. El "sistema de citas" deja de ser el eje y queda como un servicio o caso más.
+2. **Tipografías: Apotek + Arboria (las originales).** Están en `app/fonts/` como woff2 y se cargan con `next/font/local` en `app/layout.tsx`.
+   - **Apotek** (Kerns & Cairns), pesos 400/500/700, para titulares → `font-display`. Es la letra del pitch deck. Los archivos son de ancho normal; el logotipo usa una versión condensada, pero el logo siempre va como SVG.
+   - **Arboria** (Type-O-Tones), pesos 400/500/700, para texto → `font-sans`, la fuente por defecto.
+   - ⚠️ Ambas son comerciales. Antes de publicar hay que confirmar que Sinergia tiene licencia **web**. Los archivos de Arboria vienen de un sitio de fuentes gratis, que no es el distribuidor oficial.
+3. **Textos y datos: con placeholders.** Copys, cifras, testimonios, logos de clientes, contacto y aviso de privacidad se dejan como marcadores visibles (`[PLACEHOLDER: …]`) centralizados en un archivo de contenido. Se reemplazan después con datos reales.
+
+### Pendientes
+- Confirmar la licencia web de Apotek y Arboria.
