@@ -307,6 +307,19 @@ html.js [data-revelar]:not([data-revelado]) {
 [data-revelado] {
   animation: entrada 0.8s var(--ease-brand) both;
 }
+
+/* Móvil: el navegador se salta el layout y el pintado de las secciones que
+   están fuera de pantalla. Sin esto, abrir un renglón del acordeón de
+   "¿En qué te podemos ayudar?" volvía a pintar todo lo de abajo en cada
+   cuadro y la animación se trababa. auto + tamaño estimado: al pintarse una
+   vez, recuerda su alto real. En escritorio no (Lenis calcula anclas con el
+   alto real de la página). */
+@media (width < 64rem) {
+  .cv-movil {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html.js [data-revelar] {
     opacity: 1 !important;
