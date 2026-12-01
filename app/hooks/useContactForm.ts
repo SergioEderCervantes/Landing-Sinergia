@@ -1,32 +1,37 @@
 'use client';
 
 import { useState } from 'react';
-import { emailService, ContactFormData } from '../lib/email-service';
+import { emailService, type ContactFormData } from '../lib/email-service';
 
 export type FormStatus = 'idle' | 'sending' | 'success' | 'error';
+
+/** Lo que manda el formulario: datos comunes + servicio + resumen de sus respuestas. */
+export type EnvioEvaluacion = {
+  valores: Record<string, string>;
+  vertical: string;
+  detalles: string;
+};
 
 export function useContactForm() {
   const [status, setStatus] = useState<FormStatus>('idle');
   const [error, setError] = useState<string | null>(null);
 
-  const sendForm = async (rawValues: Record<string, string>) => {
+  const sendForm = async ({ valores, vertical, detalles }: EnvioEvaluacion) => {
     setStatus('sending');
     setError(null);
 
     try {
-      // Map component keys to ContactFormData keys
-      console.table(rawValues)
       const data: ContactFormData = {
-        name: rawValues.name || '',
-        email: rawValues.email || '',
-        brand: rawValues.brand || '',
-        brand_story: rawValues.brand_story || '',
-        website: rawValues.website || '',
-        budget: rawValues.budget || '',
-        source: rawValues.source || '',
-        vertical: 'default',
+        name: valores.name || '',
+        telefono: valores.telefono || '',
+        brand: valores.brand || '',
+        brand_story: valores.brand_story || '',
+        website: valores.website || '',
+        budget: valores.budget || '',
+        source: valores.source || '',
+        vertical,
+        detalles,
       };
-      console.table(data)
       await emailService.sendContactForm(data);
       setStatus('success');
       return true;

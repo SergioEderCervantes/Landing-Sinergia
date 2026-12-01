@@ -1,29 +1,372 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   SINERGIA — Fundamentos de marca (M0)
+   Fuente: Brandboard + Pitch deck. Una sola apariencia: oscura sobre gunmetal.
+   Los componentes usan estos tokens, nunca hex sueltos ni la paleta de Tailwind.
+   ========================================================================== */
+
 :root {
+  /* Marca */
   --gunmetal: #022b3a;
   --shock-pink: #fc2bb6;
   --teal: #47bfd7;
-
   --lavender-web: #e1e5f2;
-  --background: var(--teal);
-  --foreground: var(--gunmetal);
+  --teal-marca: #47bfd7;    /* teal original, fijo aunque una sección redefina --teal */
+  --pink-marca: #fc2bb6;    /* rosa original, fijo aunque una sección redefina --shock-pink */
+  /* Fondo de las bandas claras: lavanda de marca → ligero tinte teal */
+  --banda-a: #e1e5f2;
+  --banda-b: #e6eaf4;
+  --banda-c: #d2e4ed;
+
+  /* Derivados para la interfaz */
+  --deep: #1f4250;          /* esquinas del degradado del pitch */
+  --surface: #063848;       /* tarjeta oscura */
+  --surface-2: #0b4558;     /* tarjeta oscura en hover / elevada */
+  --muted: #9eadbb;         /* texto secundario: 6.6:1 sobre gunmetal */
+  --subtle: #93a6b4;        /* texto terciario / etiquetas: 5.9:1 sobre gunmetal, 5.0:1 sobre surface */
+  --pink-texto: #ff5ec8;    /* rosa para texto chico: 5.5:1 sobre gunmetal (el #FC2BB6 se queda para fondos) */
+  --line: rgb(225 229 242 / 0.12);
+  --line-strong: rgb(225 229 242 / 0.22);
+  --sombra-card: 0 1px 0 0 rgb(225 229 242 / 0.06) inset, 0 24px 48px -24px rgb(0 15 22 / 0.7);
+
+  --background: var(--gunmetal);
+  --foreground: var(--lavender-web);
+
+  color-scheme: dark;
 }
 
-@theme {
+/* Tema claro (secciones de contraste). Redefine los mismos tokens, así los
+   componentes (Card, Pill, SectionHeader…) funcionan sin cambios dentro.
+   Teal y rosa se oscurecen un poco para que el texto pase AA sobre blanco. */
+.tema-claro {
+  --surface: #ffffff;
+  --surface-2: #f7f8fc;
+  --muted: #3d5a68;      /* 7.4:1 sobre blanco */
+  --subtle: #4a6170;     /* 6.5:1 sobre blanco, 5.2:1 sobre lavanda */
+  --line: rgb(2 43 58 / 0.1);
+  --line-strong: rgb(2 43 58 / 0.2);
+  --lavender-web: #022b3a; /* el "texto principal" pasa a gunmetal */
+  --foreground: #022b3a;
+  --teal: #127c93;       /* 4.9:1 sobre blanco */
+  --shock-pink: #d8129a; /* 4.7:1 */
+  --pink-texto: #d8129a;
+  --sombra-card: 0 1px 2px rgb(2 43 58 / 0.06), 0 18px 40px -22px rgb(2 43 58 / 0.35);
+  color: var(--foreground);
+  color-scheme: light;
+}
+
+/* Tema claro solo en un rango de pantalla (bandas que cambian entre móvil y escritorio) */
+@media (max-width: 1023.98px) {
+  .tema-claro-movil {
+    --surface: #ffffff;
+    --surface-2: #f7f8fc;
+    --muted: #3d5a68;      /* 7.4:1 sobre blanco */
+    --subtle: #4a6170;     /* 6.5:1 sobre blanco, 5.2:1 sobre lavanda */
+    --line: rgb(2 43 58 / 0.1);
+    --line-strong: rgb(2 43 58 / 0.2);
+    --lavender-web: #022b3a; /* el "texto principal" pasa a gunmetal */
+    --foreground: #022b3a;
+    --teal: #127c93;       /* 4.9:1 sobre blanco */
+    --shock-pink: #d8129a; /* 4.7:1 */
+  --pink-texto: #d8129a;
+    --sombra-card: 0 1px 2px rgb(2 43 58 / 0.06), 0 18px 40px -22px rgb(2 43 58 / 0.35);
+    color: var(--foreground);
+    color-scheme: light;
+  }
+}
+@media (min-width: 1024px) {
+  .tema-claro-escritorio {
+    --surface: #ffffff;
+    --surface-2: #f7f8fc;
+    --muted: #3d5a68;      /* 7.4:1 sobre blanco */
+    --subtle: #4a6170;     /* 6.5:1 sobre blanco, 5.2:1 sobre lavanda */
+    --line: rgb(2 43 58 / 0.1);
+    --line-strong: rgb(2 43 58 / 0.2);
+    --lavender-web: #022b3a; /* el "texto principal" pasa a gunmetal */
+    --foreground: #022b3a;
+    --teal: #127c93;       /* 4.9:1 sobre blanco */
+    --shock-pink: #d8129a; /* 4.7:1 */
+  --pink-texto: #d8129a;
+    --sombra-card: 0 1px 2px rgb(2 43 58 / 0.06), 0 18px 40px -22px rgb(2 43 58 / 0.35);
+    color: var(--foreground);
+    color-scheme: light;
+  }
+}
+
+/* Colores en "inline": las utilidades leen var(--surface) etc. en cada
+   elemento, así .tema-claro puede redefinirlos por sección. */
+@theme inline {
+  /* Colores → bg-*, text-*, border-* */
   --color-gunmetal: var(--gunmetal);
   --color-shock-pink: var(--shock-pink);
+  --color-pink-texto: var(--pink-texto);
   --color-teal: var(--teal);
   --color-lavender-web: var(--lavender-web);
+  --color-deep: var(--deep);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
-} 
+  /* Sombra de tarjeta: también cambia por sección */
+  --shadow-card: var(--sombra-card);
+}
 
-@media (prefers-color-scheme: dark){
-  :root{
-    --background: var(--gunmetal);
-    --foreground: var(--lavender-web);
+@theme {
+  /* Tipografías de marca: Apotek (display) y Arboria (texto) */
+  --font-display: var(--font-apotek), "Arial Narrow", system-ui, sans-serif;
+  --font-sans: var(--font-arboria), system-ui, sans-serif;
 
+  /* Radios: controles y pills / tarjetas / bloques grandes */
+  --radius-ui: 0.875rem;
+  --radius-card: 1.5rem;
+  --radius-block: 2rem;
+
+  /* Sombras teñidas de marca, nunca grises */
+  --shadow-pink: 0 10px 30px -10px rgb(252 43 182 / 0.55);
+  --shadow-teal: 0 10px 30px -10px rgb(71 191 215 / 0.45);
+
+  /* Movimiento */
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-entrada: entrada 0.9s var(--ease-brand) both;
+  --animate-iso-pieza: iso-pieza 1.3s var(--ease-brand) 0.25s both;
+  --animate-iso-bloque: iso-bloque 1.3s var(--ease-brand) 0.45s both;
+  --animate-flotar: flotar 7s ease-in-out 1.8s infinite;
+  /* Escenas del hero de servicios */
+  --animate-crecer: crecer 1.1s var(--ease-brand) both;
+  --animate-pulso: pulso 2.2s ease-out infinite;
+  --animate-trazar: trazar 1.6s var(--ease-brand) 0.6s both;
+  --animate-parpadeo: parpadeo 1s steps(1) infinite;
+
+  /* Aparece subiendo (texto del hero, en cascada con animation-delay) */
+  @keyframes entrada {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  /* El isotipo se arma: las dos piezas llegan y encajan = "sinergia" */
+  @keyframes iso-pieza {
+    from { opacity: 0; transform: translate(-10%, 10%) rotate(-6deg); }
+    to { opacity: 1; transform: translate(0, 0) rotate(0); }
+  }
+  @keyframes iso-bloque {
+    from { opacity: 0; transform: translate(30%, -30%) rotate(12deg); }
+    to { opacity: 1; transform: translate(0, 0) rotate(0); }
+  }
+  /* Barras de una gráfica que suben desde la base (transform-origin: bottom) */
+  @keyframes crecer {
+    from { transform: scaleY(0.06); }
+    to { transform: scaleY(1); }
+  }
+  /* Aro que se expande y desvanece (notificación nueva) */
+  @keyframes pulso {
+    0% { transform: scale(1); opacity: 0.7; }
+    100% { transform: scale(2.6); opacity: 0; }
+  }
+  /* Línea SVG que se dibuja: requiere pathLength="1" y stroke-dasharray: 1 */
+  @keyframes trazar {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+  /* Cursor de texto */
+  @keyframes parpadeo {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+  @keyframes flotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    /* El scroll suave lo hace Lenis (components/SmoothScroll.tsx) */
+    scroll-padding-top: 5.5rem; /* las anclas no quedan debajo del header fijo */
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--gunmetal);
+    /* Degradado del pitch: gunmetal al centro, azul petróleo en las esquinas */
+    background-image:
+      radial-gradient(120% 60% at 0% 0%, rgb(31 66 80 / 0.55), transparent 60%),
+      radial-gradient(120% 60% at 100% 100%, rgb(31 66 80 / 0.45), transparent 60%);
+    color: var(--foreground);
+    overflow-x: clip; /* nada debe provocar scroll horizontal en móvil */
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: var(--shock-pink);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  img,
+  svg,
+  video {
+    max-width: 100%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Utilidades de marca
+   -------------------------------------------------------------------------- */
+
+/* Textura de puntos (halftone) del pitch. Se desvanece hacia abajo. */
+@utility bg-halftone {
+  background-image: radial-gradient(rgb(225 229 242 / 0.09) 1px, transparent 1.6px);
+  background-size: 7px 7px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 20%, transparent 75%);
+}
+
+/* Borde que se pinta: al pasar el cursor, un trazo teal sólido recorre el
+   borde de la tarjeta. En táctil se pinta al entrar en pantalla
+   (data-en-vista, lo pone components/SmoothScroll.tsx). */
+@property --borde {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@utility borde-pintado {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2px;
+    pointer-events: none;
+    /* Un solo color sólido (teal) que se dibuja alrededor del borde */
+    background: conic-gradient(
+      from 200deg,
+      var(--teal-marca) calc(var(--borde) * 1turn),
+      transparent calc(var(--borde) * 1turn)
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    transition: --borde 0.9s var(--ease-brand);
+  }
+  &:hover::after,
+  &:focus-within::after {
+    --borde: 1;
+  }
+  @media (hover: none) {
+    &[data-en-vista]::after {
+      --borde: 1;
+    }
+  }
+}
+
+/* Textura de tarjeta: brillo teal arriba a la derecha, toque rosa abajo a la
+   izquierda y un parche de puntos (halftone) que se desvanece. Usa los tokens
+   de la sección, así funciona igual en tarjetas claras y oscuras. */
+@utility card-textura {
+  isolation: isolate;
+  background-image:
+    radial-gradient(110% 70% at 100% 0%, color-mix(in oklab, var(--teal) 20%, transparent), transparent 60%),
+    radial-gradient(80% 60% at 0% 100%, color-mix(in oklab, var(--shock-pink) 9%, transparent), transparent 60%);
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 55%;
+    height: 60%;
+    z-index: -1;
+    pointer-events: none;
+    border-top-right-radius: inherit;
+    background-image: radial-gradient(color-mix(in oklab, var(--lavender-web) 22%, transparent) 1px, transparent 1.6px);
+    background-size: 8px 8px;
+    mask-image: radial-gradient(ellipse 100% 100% at 100% 0%, #000 0%, transparent 75%);
+  }
+}
+
+/* Revelado al hacer scroll: encabezados y tarjetas aparecen subiendo al entrar
+   en pantalla (data-revelado lo pone components/SmoothScroll.tsx). Solo se
+   ocultan si hay JS (html.js) y nunca con movimiento reducido. */
+html.js [data-revelar]:not([data-revelado]) {
+  opacity: 0;
+}
+[data-revelado] {
+  animation: entrada 0.8s var(--ease-brand) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-revelar] {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+}
+
+/* Halftone en gunmetal para el tema claro */
+@utility bg-halftone-oscuro {
+  background-image: radial-gradient(rgb(2 43 58 / 0.09) 1px, transparent 1.6px);
+  background-size: 7px 7px;
+  mask-image: radial-gradient(ellipse 70% 60% at 100% 0%, #000 10%, transparent 70%);
+}
+
+/* Línea de marca: degradado teal → rosa (marcos y separadores del pitch) */
+@utility bg-brand-line {
+  background-image: linear-gradient(90deg, var(--teal), var(--lavender-web) 50%, var(--shock-pink));
+}
+
+/* Texto con degradado de marca, para una palabra destacada */
+@utility text-brand-gradient {
+  background-image: linear-gradient(90deg, var(--teal), var(--shock-pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Forma "hueso" del brandboard: muesca suave al centro, arriba y abajo */
+@utility pill-hueso {
+  -webkit-mask-image:
+    radial-gradient(ellipse 0.9rem 0.32rem at 50% 0, #0000 97%, #000 100%),
+    radial-gradient(ellipse 0.9rem 0.32rem at 50% 100%, #0000 97%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(ellipse 0.9rem 0.32rem at 50% 0, #0000 97%, #000 100%),
+    radial-gradient(ellipse 0.9rem 0.32rem at 50% 100%, #0000 97%, #000 100%);
+  mask-composite: intersect;
+}
+
+/* Contenedor estándar: 16 px de margen en móvil, 1200 px de ancho máximo */
+@utility container-brand {
+  width: 100%;
+  max-width: 75rem;
+  margin-inline: auto;
+  padding-inline: max(1rem, env(safe-area-inset-left));
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Movimiento reducido: se apaga todo
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

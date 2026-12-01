@@ -1,48 +1,76 @@
-import Card from "../components/Card";
-import { IoIosWarning, IoIosTrendingDown } from "react-icons/io";
-import { FaGhost } from "react-icons/fa";
-const Problematica = () => {
+// Sección "El problema" (M4). Tres tarjetas de la familia nueva (Card surface +
+// IconBadge). Móvil primero: una columna; tres desde lg. Sin efectos de cursor:
+// en móvil la tarjeta ya se ve completa.
+
+import { LuMegaphoneOff, LuShapes, LuUnplug } from "react-icons/lu";
+import { BandaClara } from "../components/brand";
+import { Card, IconBadge, SectionHeader } from "../components/ui";
+import { PROBLEMA } from "../content/inicio";
+
+const ICONOS = {
+  contenido: LuMegaphoneOff,
+  marca: LuShapes,
+  sistema: LuUnplug,
+} as const;
+
+export default function Problematica() {
+  const { titulo } = PROBLEMA;
   return (
-    <section className="w-full py-20">
-      {/* 12 column grid container */}
-      <div className="grid grid-cols-12 gap-6">
-        {/* Column 1: Empty margin */}
-        <div className="hidden lg:block" />
-
-        {/* Columns 2-11: Content */}
-        <div className="col-span-12 lg:col-span-10 px-6 lg:px-0 space-y-12">
-          {/* Title */}
-          <div className="text-3xl md:text-4xl text-center font-bold text-lavender-web tracking-tight">
-            <h2>
-              El problema no es tu producto... <br /> <span className="text-shock-pink">es tu sistema</span>
-            </h2>
-          </div>
-
-          {/* Cards Grid - 3 cards x 2 columns each = 6 columns + 2 gaps */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <Card
-              icon={<FaGhost className="size-12" />}
-              title="Leads fantasma"
-              description="Te llenas de mensajes preguntando 'precio', pero cuando respondes, desaparecen o te dejan en visto."
-            />
-            <Card
-              icon={<IoIosWarning className="size-12" />}
-              title="Respuesta Tardía es una venta Perdida"
-              description="Tardar más de 5 minutos en responder reduce tu conversión drásticamente. Tu WhatsApp actual es un cementerio de chats olvidados."
-              />
-            <Card
-              icon={<IoIosTrendingDown className="size-12" />}
-              title=" Ingresos 'Montaña Rusa'"
-              description="Un mes facturas bien, el siguiente no sabes de dónde saldrán los clientes. Vives dependiento de referidos."
-            />
-          </div>
-        </div>
-
-        {/* Column 12: Empty margin */}
-        <div className="hidden lg:block" />
+    // Escritorio: toda la sección va sobre una banda grande.
+    // Móvil: el título queda en oscuro y solo las tarjetas van sobre una banda chica.
+    <BandaClara
+      aria-labelledby="problema-titulo"
+      sentido="izquierda"
+      rango="escritorio"
+      sinPadding
+      className="pt-20 md:pt-28 lg:py-[calc(max(28px,6vw)+4rem)]"
+    >
+      <div className="container-brand">
+        <SectionHeader
+          id="problema-titulo"
+          eyebrow={PROBLEMA.eyebrow}
+          accent="pink"
+          title={
+            <>
+              {titulo.antes} <em>{titulo.destacado}</em> {titulo.despues}
+            </>
+          }
+          description={PROBLEMA.bajada}
+        />
       </div>
-    </section>
-  )
-}
 
-export default Problematica
+      <BandaClara
+        as="div"
+        tamano="compacta"
+        sentido="izquierda"
+        rango="movil"
+        sinPadding
+        className="mt-8 py-[calc(max(22px,4vw)+1.5rem)] md:mt-10 md:py-[calc(max(22px,4vw)+2.5rem)] lg:mt-14 lg:py-0"
+      >
+        <div className="container-brand">
+        <ul className="grid gap-4 lg:grid-cols-3 lg:gap-6">
+          {PROBLEMA.items.map((item, i) => {
+            const Icono = ICONOS[item.icono];
+            return (
+              <li key={item.titulo}>
+                <Card interactive className="flex h-full gap-4 sm:gap-5 lg:flex-col">
+                  <IconBadge variant="pink">
+                    <Icono />
+                  </IconBadge>
+                  <div>
+                    <p className="font-display text-sm font-bold text-subtle">0{i + 1}</p>
+                    <h3 className="mt-1 font-display text-2xl font-bold uppercase leading-none sm:text-[1.75rem]">
+                      {item.titulo}
+                    </h3>
+                    <p className="mt-3 text-base leading-relaxed text-muted">{item.texto}</p>
+                  </div>
+                </Card>
+              </li>
+            );
+          })}
+        </ul>
+        </div>
+      </BandaClara>
+    </BandaClara>
+  );
+}
