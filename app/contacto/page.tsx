@@ -37,7 +37,7 @@ export default function Contacto() {
       </div>
 
       {/* Barra mínima */}
-      <div className="container-brand flex h-16 items-center justify-between md:h-20">
+      <div className="container-brand flex h-14 items-center justify-between md:h-20">
         <Link href="/" aria-label={`${SITIO.nombre}, inicio`} className="rounded-md">
           <Image src="/logos/logotipo_blanco.svg" alt="" width={1080} height={303} priority className="h-7 w-auto md:h-8" />
         </Link>
@@ -50,13 +50,13 @@ export default function Contacto() {
         </Link>
       </div>
 
-      <div className="container-brand grid flex-1 items-center gap-6 py-4 md:py-8 lg:grid-cols-12 lg:gap-12">
+      <div className="container-brand grid flex-1 items-center gap-4 py-2 sm:gap-6 sm:py-4 md:py-8 lg:grid-cols-12 lg:gap-12">
         {/* Encabezado: compacto en móvil, columna completa en lg */}
         <aside className="lg:col-span-4">
           <Pill variant="outline" className="hidden sm:inline-flex">
             Evaluación sin costo
           </Pill>
-          <h1 className="font-display text-[2.1rem] font-bold uppercase leading-[0.92] sm:mt-4 sm:text-5xl lg:text-6xl">
+          <h1 className="font-display text-[1.6rem] font-bold uppercase leading-[0.92] sm:mt-4 sm:text-5xl lg:text-6xl">
             Evalúa mi <span className="text-teal">negocio</span>
           </h1>
           <p className="mt-4 hidden max-w-sm text-lg leading-relaxed text-muted lg:block">
@@ -79,7 +79,7 @@ export default function Contacto() {
         </aside>
 
         {/* Formulario en una tarjeta sólida, sin bordes de color ni animación de mazo */}
-        <div className="rounded-card border border-line-strong bg-surface px-5 pt-10 pb-8 sm:px-10 sm:pt-12 sm:pb-10 lg:col-span-8 lg:px-14">
+        <div className="rounded-card border border-line-strong bg-surface px-4 pt-6 pb-6 sm:px-10 sm:pt-12 sm:pb-10 lg:col-span-8 lg:px-14">
           <ContactForm />
         </div>
       </div>

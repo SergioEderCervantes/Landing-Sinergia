@@ -10,6 +10,8 @@
 //    "Siguiente" (decisión 2026-11-30: dar tiempo de revisar la respuesta).
 //  - Errores en línea con aria-live; aviso de privacidad en el último paso.
 // Las transiciones son CSS (animate-entrada) y se apagan con movimiento reducido.
+// Móvil: cada paso debe caber en una pantalla (opciones en dos columnas,
+// botones en una fila, títulos y márgenes más chicos).
 
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import Link from "next/link";
@@ -47,7 +49,7 @@ const campo =
   "w-full border-b-2 border-line-strong bg-transparent py-3 text-center text-xl text-lavender-web placeholder:text-lavender-web/25 transition-colors focus:border-shock-pink focus:outline-none sm:text-2xl";
 
 const opcionBase =
-  "flex min-h-14 items-center gap-3 rounded-ui border-2 px-5 text-left text-base font-bold transition-colors duration-300";
+  "flex min-h-12 items-center gap-2 rounded-ui border-2 px-3 py-2 text-left text-sm leading-tight font-bold transition-colors duration-300 odd:last:col-span-2 sm:min-h-14 sm:gap-3 sm:px-5 sm:text-base";
 const opcionActiva = "border-shock-pink bg-shock-pink/15 text-lavender-web";
 const opcionInactiva = "border-line-strong text-lavender-web/80 hover:border-teal hover:text-lavender-web";
 
@@ -171,7 +173,7 @@ export default function ContactForm({ servicio, incrustado = false }: Props) {
             id={`label-${paso.id}`}
             className={cn(
               "block text-center font-display font-bold uppercase leading-[0.95] text-balance outline-none",
-              incrustado ? "text-3xl md:text-4xl" : "text-[2rem] sm:text-4xl md:text-5xl",
+              incrustado ? "text-2xl sm:text-3xl md:text-4xl" : "text-[1.65rem] sm:text-4xl md:text-5xl",
             )}
           >
             {paso.label}
@@ -182,21 +184,21 @@ export default function ContactForm({ servicio, incrustado = false }: Props) {
             id={`label-${paso.id}`}
             className={cn(
               "block text-center font-display font-bold uppercase leading-[0.95] text-balance",
-              incrustado ? "text-3xl md:text-4xl" : "text-[2rem] sm:text-4xl md:text-5xl",
+              incrustado ? "text-2xl sm:text-3xl md:text-4xl" : "text-[1.65rem] sm:text-4xl md:text-5xl",
             )}
           >
             {paso.label}
           </label>
         )}
-        {paso.ayuda && <p className="mt-3 text-center text-base text-muted">{paso.ayuda}</p>}
+        {paso.ayuda && <p className="mt-2 text-center text-sm text-muted sm:mt-3 sm:text-base">{paso.ayuda}</p>}
 
-        <div className={cn("mx-auto max-w-xl", incrustado ? "mt-7" : "mt-8 md:mt-10")}>
+        <div className={cn("mx-auto max-w-xl", incrustado ? "mt-5 sm:mt-7" : "mt-5 sm:mt-8 md:mt-10")}>
           {paso.tipo === "opciones" ? (
             <div
               role="radiogroup"
               aria-labelledby={`label-${paso.id}`}
               aria-describedby={error ? errorId : undefined}
-              className="grid gap-2.5 sm:grid-cols-2"
+              className="grid grid-cols-2 gap-2 sm:gap-2.5"
             >
               {paso.opciones.map((op) => {
                 const activo = valor === op;
@@ -223,7 +225,7 @@ export default function ContactForm({ servicio, incrustado = false }: Props) {
               role="group"
               aria-labelledby={`label-${paso.id}`}
               aria-describedby={error ? errorId : undefined}
-              className="grid gap-2.5 sm:grid-cols-2"
+              className="grid grid-cols-2 gap-2 sm:gap-2.5"
             >
               {paso.opciones.map((op) => {
                 const activo = seleccion.includes(op);
@@ -244,11 +246,11 @@ export default function ContactForm({ servicio, incrustado = false }: Props) {
                     <span
                       aria-hidden
                       className={cn(
-                        "inline-flex size-6 shrink-0 items-center justify-center rounded-md border-2 transition-colors duration-300",
+                        "inline-flex size-5 shrink-0 items-center justify-center rounded-md border-2 sm:size-6 transition-colors duration-300",
                         activo ? "border-shock-pink bg-shock-pink text-white" : "border-line-strong",
                       )}
                     >
-                      {activo && <LuCheck className="size-4 stroke-[3]" />}
+                      {activo && <LuCheck className="size-3.5 stroke-[3] sm:size-4" />}
                     </span>
                     {op}
                   </button>
@@ -288,7 +290,7 @@ export default function ContactForm({ servicio, incrustado = false }: Props) {
             />
           )}
 
-          <p id={errorId} aria-live="polite" className="mt-3 min-h-6 text-center text-sm font-medium text-pink-texto">
+          <p id={errorId} aria-live="polite" className="mt-2 min-h-5 text-center text-sm font-medium text-pink-texto sm:mt-3 sm:min-h-6">
             {error}
           </p>
 
@@ -308,7 +310,7 @@ export default function ContactForm({ servicio, incrustado = false }: Props) {
   return (
     <div className="w-full">
       {/* Progreso */}
-      <div className={incrustado ? "mb-8" : "mb-10 md:mb-14"}>
+      <div className={incrustado ? "mb-5 sm:mb-8" : "mb-5 sm:mb-10 md:mb-14"}>
         <div className="flex gap-1.5" aria-hidden>
           {pasos.map((p, i) => (
             <span
@@ -320,7 +322,7 @@ export default function ContactForm({ servicio, incrustado = false }: Props) {
             />
           ))}
         </div>
-        <p className="mt-3 text-center text-sm text-subtle">
+        <p className="mt-2 text-center text-xs text-subtle sm:mt-3 sm:text-sm">
           Paso {indice + 1} de {pasos.length}
         </p>
       </div>
@@ -328,19 +330,20 @@ export default function ContactForm({ servicio, incrustado = false }: Props) {
       {pregunta}
 
       {/* Navegación: siempre con botón principal (nada avanza solo). */}
-      <div className="mx-auto mt-6 flex max-w-xl flex-col-reverse gap-3 sm:flex-row sm:justify-center">
+      {/* Móvil: Atrás y Siguiente en una sola fila para no gastar alto. */}
+      <div className="mx-auto mt-4 flex max-w-xl gap-3 sm:mt-6 sm:justify-center">
         {indice === 0 ? (
           !incrustado && (
-            <Button href="/" variant="secondary" className="sm:w-40">
+            <Button href="/" variant="secondary" fullWidth={false} className="shrink-0 px-4 sm:w-40 sm:px-6">
               Regresar
             </Button>
           )
         ) : (
-          <Button variant="secondary" onClick={atras} disabled={isSubmitting} className="sm:w-40">
+          <Button variant="secondary" onClick={atras} disabled={isSubmitting} fullWidth={false} className="shrink-0 px-4 sm:w-40 sm:px-6">
             Atrás
           </Button>
         )}
-        <Button onClick={() => void siguiente()} disabled={isSubmitting} arrow={!ultimo} className="sm:min-w-40">
+        <Button onClick={() => void siguiente()} disabled={isSubmitting} arrow={!ultimo} className="min-w-0 flex-1 sm:min-w-40 sm:flex-none">
           {isSubmitting
             ? "Enviando…"
             : ultimo
@@ -354,7 +357,7 @@ export default function ContactForm({ servicio, incrustado = false }: Props) {
       </div>
 
       {ultimo && (
-        <p className="mx-auto mt-5 max-w-md text-center text-xs leading-relaxed text-subtle">
+        <p className="mx-auto mt-3 max-w-md text-center text-xs sm:mt-5 leading-relaxed text-subtle">
           Al enviar aceptas nuestro{" "}
           <Link href={SITIO.legal.avisoPrivacidad} prefetch={false} className="underline underline-offset-4 hover:text-teal">
             aviso de privacidad

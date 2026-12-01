@@ -49,7 +49,8 @@ export default function EvaluaServicio({ servicio }: { servicio: Servicio }) {
           <div className="relative lg:col-span-7">
             {/* Un fragmento rosa completo sobre la esquina (el teal se fundía con el bloque teal) */}
             <Fragmento color="var(--pink-marca)" className="pointer-events-none absolute -top-5 right-6 z-10 w-10 rotate-12 md:w-14" />
-            <div className="relative rounded-card border border-line-strong bg-surface p-6 sm:p-8 lg:p-10">
+            {/* Las anclas apuntan aquí (#evalua-form): en móvil se llega directo al formulario, que cabe en pantalla */}
+            <div id="evalua-form" className="relative rounded-card border border-line-strong bg-surface px-4 py-5 sm:p-8 lg:p-10">
               <ContactForm servicio={servicio.id} incrustado />
             </div>
           </div>
