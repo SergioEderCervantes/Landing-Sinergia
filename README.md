@@ -38,10 +38,9 @@ Follow these steps to set up and run the project locally.
     ```
 2.  Install dependencies:
     ```bash
-    npm install
-    # or yarn install
-    # or pnpm install
-    # or bun install
+    pnpm install
+    # The project uses pnpm only (pnpm-lock.yaml). pnpm-workspace.yaml
+    # sets `allowBuilds: { sharp: false }` (images are unoptimized).
     ```
 
 ### Development Server
@@ -49,10 +48,7 @@ Follow these steps to set up and run the project locally.
 To run the development server:
 
 ```bash
-npm run dev
-# or yarn dev
-# or pnpm dev
-# or bun dev
+pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result. The page auto-updates as you edit the files.
@@ -62,34 +58,21 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 To build the application for production:
 
 ```bash
-npm run build
-# or yarn build
-# or pnpm build
-# or bun build
+pnpm build
 ```
 
 This command optimizes the application for deployment.
 
-### Start Production Server
+### Static export
 
-To start the built application in production mode:
-
-```bash
-npm run start
-# or yarn start
-# or pnpm start
-# or bun start
-```
+`pnpm build` writes the static site to `out/` (`output: "export"`); publish that folder.
 
 ### Linting
 
 To run the linter and check for code style issues:
 
 ```bash
-npm run lint
-# or yarn lint
-# or pnpm lint
-# or bun lint
+pnpm lint
 ```
 
 ## Important Note

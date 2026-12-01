@@ -2,6 +2,11 @@
 // ⚠️ Todo lo marcado como [PLACEHOLDER] se reemplaza con datos reales antes de
 // lanzar. Mientras tanto, los enlaces sin dato apuntan a "#".
 
+import { LISTA_SERVICIOS } from "./servicios";
+
+/** `servicio`: enlace a una página de servicio. */
+export type ItemNav = { label: string; href: string; servicio?: boolean };
+
 export type Red = {
   nombre: "Instagram" | "TikTok" | "Facebook" | "LinkedIn";
   url: string;
@@ -21,12 +26,18 @@ export const SITIO = {
   /** Acción principal del sitio: un solo texto y un solo destino en todos lados. */
   cta: { label: "Evalúa mi negocio", href: "/contacto" },
 
-  /** Navegación por anclas de la página de inicio. */
+  /** Navegación principal: solo los 3 servicios y contacto. */
   nav: [
-    { label: "Servicios", href: "/#servicios" },
+    ...LISTA_SERVICIOS.map((s) => ({ label: s.corto, href: s.href, servicio: true })),
+    { label: "Contacto", href: "/contacto" },
+  ] satisfies ItemNav[] as ItemNav[],
+
+  /** Enlaces del footer ("Explora"): las anclas del inicio que ya no van en la barra. */
+  explora: [
     { label: "Proceso", href: "/#proceso" },
     { label: "Casos", href: "/#casos" },
-  ],
+    { label: "Contacto", href: "/contacto" },
+  ] satisfies ItemNav[] as ItemNav[],
 
   contacto: {
     email: "[PLACEHOLDER: hola@sinergiastudio.mx]",

@@ -1,5 +1,8 @@
-// Casos de éxito (M5). Las cifras deben ser reales y verificables.
+// Casos de éxito. Las cifras deben ser reales y verificables.
 // `metricas` son los números grandes; `logros` el detalle. Sin duplicar.
+// `servicios` decide en qué páginas de servicio aparece cada caso.
+
+import type { ServicioId } from "../content/servicios";
 
 export interface Metrica {
   valor: string;
@@ -14,13 +17,17 @@ export interface Logro {
 export interface Exito {
   slug: string;
   name: string;
+  servicios: ServicioId[];
+  /** [PLACEHOLDER] Caso de ejemplo: se reemplaza por uno real antes de lanzar. */
+  placeholder?: boolean;
   categoria: string;
   shortDesc: string;
   before: string;
   services: string[];
   metricas: Metrica[];
   logros: Logro[];
-  imagen: { src: string; ancho: number; alto: number; posicion?: string };
+  /** Sin imagen se muestra una composición de marca. */
+  imagen?: { src: string; ancho: number; alto: number; posicion?: string };
   /** Solo se muestra si el cliente lo aprobó por escrito. */
   testimonio?: { texto: string; autor: string; aprobado: boolean };
 }
@@ -28,6 +35,7 @@ export interface Exito {
 const musacchio: Exito = {
   slug: "musacchio",
   name: "Musacchio Estudio",
+  servicios: ["branding", "marketing"],
   categoria: "Branding y redes",
   shortDesc:
     "Arquitectura premium en Aguascalientes con una presencia digital que comunica valor, proceso y nivel desde el primer vistazo.",
@@ -59,6 +67,7 @@ const musacchio: Exito = {
 const vestinovia: Exito = {
   slug: "vestinovia",
   name: "VestiNovia",
+  servicios: ["marketing"],
   categoria: "Meta Ads y video",
   shortDesc:
     "Boutique de vestidos de novia en Aguascalientes que buscaba más citas y mayor conexión emocional con sus clientas.",
@@ -89,6 +98,7 @@ const vestinovia: Exito = {
 const dbsLegal: Exito = {
   slug: "dbs-legal",
   name: "DBS Legal",
+  servicios: ["software"],
   categoria: "Sitio web y SEO",
   shortDesc:
     "Despacho especializado en propiedad intelectual y derecho corporativo que transformó su presencia digital para captar clientes estratégicos.",
@@ -112,4 +122,84 @@ const dbsLegal: Exito = {
   imagen: { src: "/images/casos-exito/DBS_h.webp", ancho: 998, alto: 598 },
 };
 
+/** Casos reales: los que se muestran en el inicio. */
 export const CASOS: Exito[] = [musacchio, vestinovia, dbsLegal];
+
+// ── [PLACEHOLDER] Casos de ejemplo ─────────────────────────────────────────
+// Completan las páginas de servicio mientras llegan más casos reales.
+// Nombres y cifras son ficticios: reemplazar o borrar antes de lanzar.
+
+const ejemplo = (c: Omit<Exito, "placeholder" | "before" | "logros">): Exito => ({
+  ...c,
+  before: "",
+  logros: [],
+  placeholder: true,
+});
+
+const CASOS_EJEMPLO: Exito[] = [
+  ejemplo({
+    slug: "cafe-origen",
+    name: "Café Origen",
+    servicios: ["marketing"],
+    categoria: "Redes y contenido",
+    shortDesc: "Cafetería de especialidad que convirtió su Instagram en la principal fuente de visitas nuevas.",
+    services: ["Contenido mensual", "Reels con baristas", "Campañas locales en Meta"],
+    metricas: [
+      { valor: "+312%", etiqueta: "seguidores en 6 meses" },
+      { valor: "2.4x", etiqueta: "ventas en sucursal nueva" },
+    ],
+  }),
+  ejemplo({
+    slug: "clinica-sonrie",
+    name: "Clínica Sonríe",
+    servicios: ["branding"],
+    categoria: "Rebranding",
+    shortDesc: "Clínica dental que renovó su identidad para atraer pacientes de tratamientos estéticos.",
+    services: ["Nueva identidad", "Manual de marca", "Señalética de la clínica"],
+    metricas: [
+      { valor: "+65%", etiqueta: "consultas de estética dental" },
+      { valor: "6 sem", etiqueta: "de la idea al manual" },
+    ],
+  }),
+  ejemplo({
+    slug: "taller-norte",
+    name: "Taller Norte",
+    servicios: ["branding"],
+    categoria: "Empaque y punto de venta",
+    shortDesc: "Mueblería artesanal que llevó su marca del taller a tiendas departamentales.",
+    services: ["Sistema de empaque", "Etiquetas y catálogo", "Material para punto de venta"],
+    metricas: [
+      { valor: "3", etiqueta: "cadenas nuevas como distribuidoras" },
+      { valor: "+40%", etiqueta: "ticket promedio" },
+    ],
+  }),
+  ejemplo({
+    slug: "altos-inmobiliaria",
+    name: "Altos Inmobiliaria",
+    servicios: ["software", "marketing"],
+    categoria: "WhatsApp y CRM",
+    shortDesc: "Inmobiliaria que automatizó la atención de prospectos y dejó de perder contactos fuera de horario.",
+    services: ["Bot de WhatsApp", "Embudo en CRM", "Campañas conectadas al CRM"],
+    metricas: [
+      { valor: "<2 min", etiqueta: "tiempo de primera respuesta" },
+      { valor: "+48%", etiqueta: "citas agendadas" },
+    ],
+  }),
+  ejemplo({
+    slug: "ruta-logistica",
+    name: "Ruta Logística",
+    servicios: ["software"],
+    categoria: "Sistema a la medida",
+    shortDesc: "Empresa de transporte que cambió hojas de cálculo por un panel de rutas y entregas en tiempo real.",
+    services: ["Panel administrativo", "App para choferes", "Reportes automáticos"],
+    metricas: [
+      { valor: "−18 h", etiqueta: "de captura manual por semana" },
+      { valor: "99%", etiqueta: "entregas con evidencia digital" },
+    ],
+  }),
+];
+
+/** Casos de un servicio: primero los reales, después los de ejemplo. */
+export function casosDe(servicio: ServicioId): Exito[] {
+  return [...CASOS, ...CASOS_EJEMPLO].filter((c) => c.servicios.includes(servicio));
+}

@@ -1,91 +1,102 @@
 "use client";
 
-// Formulario "Evalúa mi negocio" (M7). Se conserva la idea que funcionaba:
-// una pregunta a la vez con barra de progreso. Cambios:
-//  - Piel de marca (Apotek, colores, botones del sistema).
-//  - Errores en línea (aria-live) en vez de alert(); se explica por qué no avanza.
-//  - Presupuesto y "¿cómo nos encontraste?" son opciones tocables, no texto
-//    libre ni un <select> nativo. Al elegir una opción se avanza solo.
-//  - Aviso de privacidad en el último paso y pantalla de éxito con siguiente paso.
-//  - Móvil primero: campos de 18 px o más (iOS no hace zoom) y botones de 48 px.
+// Formulario "Evalúa mi negocio". Una pregunta a la vez, con barra de progreso.
+//  - `servicio`: usa las preguntas de ese servicio (páginas /marketing, etc.).
+//    Sin servicio (/contacto), la primera pregunta lo elige y el resto se arma solo.
+//  - `incrustado`: va dentro de una página (títulos más chicos, sin "Regresar"
+//    al inicio y sin robar el foco al cargar).
+//  - Tipos de pregunta: texto, teléfono, texto largo, una opción y varias
+//    opciones. Nada avanza solo: elegir marca la opción y se sigue con
+//    "Siguiente" (decisión 2026-11-30: dar tiempo de revisar la respuesta).
+//  - Errores en línea con aria-live; aviso de privacidad en el último paso.
 // Las transiciones son CSS (animate-entrada) y se apagan con movimiento reducido.
 
-import { useState, type KeyboardEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import Link from "next/link";
 import { FaWhatsapp } from "react-icons/fa6";
+import { LuCheck } from "react-icons/lu";
 import { Button } from "./ui";
 import { cn } from "../lib/utils";
 import { useContactForm } from "../hooks/useContactForm";
 import { SITIO } from "../content/sitio";
+import type { ServicioId } from "../content/servicios";
+import { OPCIONES_SERVICIO, SEPARADOR_MULTI, armarPasos, preguntasDe, type Paso } from "../content/evaluacion";
 
-type Paso =
-  | { id: string; label: string; ayuda?: string; tipo: "text" | "email" | "textarea"; placeholder: string; opcional?: boolean }
-  | { id: string; label: string; ayuda?: string; tipo: "opciones"; opciones: string[]; opcional?: boolean };
+type Props = {
+  servicio?: ServicioId;
+  incrustado?: boolean;
+};
 
-const PASOS: Paso[] = [
-  { id: "name", label: "¿Cómo te llamas?", tipo: "text", placeholder: "Tu nombre completo" },
-  { id: "email", label: "¿A qué correo te escribimos?", tipo: "email", placeholder: "tu@correo.com" },
-  { id: "brand", label: "¿Cómo se llama tu marca o negocio?", tipo: "text", placeholder: "Nombre de tu negocio" },
-  {
-    id: "brand_story",
-    label: "Cuéntanos un poco de tu marca",
-    ayuda: "Qué haces y qué te gustaría lograr. Opcional.",
-    tipo: "textarea",
-    placeholder: "Ej.: vendemos… y queremos más clientes en…",
-    opcional: true,
-  },
-  {
-    id: "website",
-    label: "¿Tienes sitio web o redes?",
-    ayuda: "Opcional.",
-    tipo: "text",
-    placeholder: "sitio.com o @usuario",
-    opcional: true,
-  },
-  {
-    id: "budget",
-    label: "¿Con qué presupuesto mensual cuentas?",
-    ayuda: "Aproximado, en pesos mexicanos.",
-    tipo: "opciones",
-    opciones: ["Menos de $10,000", "$10,000 – $25,000", "$25,000 – $50,000", "Más de $50,000", "Aún no lo sé"],
-  },
-  {
-    id: "source",
-    label: "¿Cómo nos encontraste?",
-    tipo: "opciones",
-    opciones: ["Anuncios", "Redes sociales", "Google", "Recomendación", "Otro"],
-  },
-];
-
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const leerMulti = (v: string) => (v ? v.split(SEPARADOR_MULTI) : []);
 
 function validar(paso: Paso, valor: string): string | null {
   if (paso.opcional) return null;
-  if (!valor.trim()) return paso.tipo === "opciones" ? "Elige una opción para continuar." : "Este dato es necesario para continuar.";
-  if (paso.tipo === "email" && !EMAIL.test(valor.trim())) return "Revisa el correo: parece incompleto.";
+  if (!valor.trim()) {
+    if (paso.tipo === "opciones") return "Elige una opción para continuar.";
+    if (paso.tipo === "multi") return "Marca al menos una opción para continuar.";
+    return "Este dato es necesario para continuar.";
+  }
+  if (paso.tipo === "tel") {
+    const digitos = valor.replace(/\D/g, "");
+    if (digitos.length < 10 || digitos.length > 13) return "Escribe tu número a 10 dígitos.";
+  }
   return null;
 }
 
 const campo =
-  "w-full border-b-2 border-line-strong bg-transparent py-3 text-center text-xl text-lavender-web placeholder:text-lavender-web/25 transition-colors focus:border-shock-pink focus:outline-none sm:text-2xl md:text-3xl";
+  "w-full border-b-2 border-line-strong bg-transparent py-3 text-center text-xl text-lavender-web placeholder:text-lavender-web/25 transition-colors focus:border-shock-pink focus:outline-none sm:text-2xl";
 
-export default function ContactForm() {
+const opcionBase =
+  "flex min-h-14 items-center gap-3 rounded-ui border-2 px-5 text-left text-base font-bold transition-colors duration-300";
+const opcionActiva = "border-shock-pink bg-shock-pink/15 text-lavender-web";
+const opcionInactiva = "border-line-strong text-lavender-web/80 hover:border-teal hover:text-lavender-web";
+
+export default function ContactForm({ servicio, incrustado = false }: Props) {
   const [indice, setIndice] = useState(0);
   const [datos, setDatos] = useState<Record<string, string>>({});
   const [error, setError] = useState<string | null>(null);
   const { sendForm, isSubmitting, status } = useContactForm();
 
-  const paso = PASOS[indice];
-  const ultimo = indice === PASOS.length - 1;
+  // Servicio activo: el de la página, o el que se eligió en el primer paso.
+  const elegir = !servicio;
+  const servicioActivo: ServicioId | null = servicio ?? (datos.servicio ? (OPCIONES_SERVICIO[datos.servicio] ?? null) : null);
+  const pasos = useMemo(() => armarPasos(servicioActivo, elegir), [servicioActivo, elegir]);
+
+  const paso = pasos[indice];
+  const ultimo = indice === pasos.length - 1;
   const valor = datos[paso.id] ?? "";
 
+  // Al cambiar de pregunta (no al cargar), el foco va al título de la nueva si
+  // es de opciones: el botón tocado desaparece y el foco no debe perderse.
+  const [tocado, setTocado] = useState(false);
+  const tituloRef = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (!tocado) return;
+    if (paso.tipo === "opciones" || paso.tipo === "multi") tituloRef.current?.focus({ preventScroll: true });
+  }, [indice, paso.tipo, tocado]);
+
   const cambiar = (v: string) => {
-    setDatos((d) => ({ ...d, [paso.id]: v }));
+    setDatos((d) => {
+      const nuevo = { ...d, [paso.id]: v };
+      // Otro servicio = otros rangos de presupuesto: se vuelve a preguntar.
+      if (paso.id === "servicio" && d.servicio !== v) delete nuevo.budget;
+      return nuevo;
+    });
     if (error) setError(null);
+  };
+
+  const enviar = async (valores: Record<string, string>) => {
+    const detalles = servicioActivo
+      ? preguntasDe(servicioActivo)
+          .map((p) => `${p.label} ${valores[p.id]?.trim() || "—"}`)
+          .join("\n")
+      : "";
+    await sendForm({ valores, vertical: servicioActivo ?? "general", detalles });
   };
 
   const siguiente = async (valorActual = valor) => {
     if (isSubmitting) return;
+    setTocado(true);
     const problema = validar(paso, valorActual);
     if (problema) {
       setError(problema);
@@ -96,11 +107,12 @@ export default function ContactForm() {
       setIndice((i) => i + 1);
       return;
     }
-    await sendForm({ ...datos, [paso.id]: valorActual });
+    await enviar({ ...datos, [paso.id]: valorActual });
   };
 
   const atras = () => {
     if (indice === 0 || isSubmitting) return;
+    setTocado(true);
     setError(null);
     setIndice((i) => i - 1);
   };
@@ -117,21 +129,28 @@ export default function ContactForm() {
     return (
       <div className="flex animate-entrada flex-col items-center text-center" role="status">
         <p className="font-display text-lg font-bold uppercase text-teal">Evaluación recibida</p>
-        <h2 className="mt-2 font-display text-5xl font-bold uppercase leading-[0.9] md:text-7xl">
+        <h2
+          className={cn(
+            "mt-2 font-display font-bold uppercase leading-[0.9]",
+            incrustado ? "text-4xl md:text-5xl" : "text-5xl md:text-6xl",
+          )}
+        >
           ¡Gracias, {datos.name?.split(" ")[0] || "listo"}!
         </h2>
         <p className="mt-5 max-w-md text-lg leading-relaxed text-muted">
-          Revisamos tu información y te escribimos muy pronto. Si prefieres adelantar la plática,
-          escríbenos por WhatsApp.
+          Revisamos tus respuestas y te escribimos por WhatsApp muy pronto. Si prefieres adelantar la plática,
+          escríbenos tú primero.
         </p>
         <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
           <Button href={SITIO.contacto.whatsappHref} size="lg">
             <FaWhatsapp aria-hidden className="size-5" />
             Escribir por WhatsApp
           </Button>
-          <Button href="/" variant="secondary" size="lg">
-            Volver al inicio
-          </Button>
+          {!incrustado && (
+            <Button href="/" variant="secondary" size="lg">
+              Volver al inicio
+            </Button>
+          )}
         </div>
       </div>
     );
@@ -139,40 +158,46 @@ export default function ContactForm() {
 
   // ── Pregunta actual ─────────────────────────────────────────────────────
   const errorId = `error-${paso.id}`;
-  return (
-    <div className="w-full">
-      {/* Progreso */}
-      <div className="mb-10 md:mb-14">
-        <div className="flex gap-1.5" aria-hidden>
-          {PASOS.map((p, i) => (
-            <span
-              key={p.id}
-              className={cn(
-                "h-1.5 flex-1 rounded-full transition-colors duration-500",
-                i < indice ? "bg-teal" : i === indice ? "bg-shock-pink" : "bg-line-strong",
-              )}
-            />
-          ))}
-        </div>
-        <p className="mt-3 text-center text-sm text-subtle">
-          Paso {indice + 1} de {PASOS.length}
-        </p>
-      </div>
+  const conOpciones = paso.tipo === "opciones" || paso.tipo === "multi";
+  const seleccion = paso.tipo === "multi" ? leerMulti(valor) : [];
 
-      {/* key: cada paso se monta de nuevo y entra con animación */}
+  const pregunta = (
+    // key: cada paso se monta de nuevo y entra con animación
       <div key={paso.id} className="animate-entrada">
-        <label
-          htmlFor={paso.tipo === "opciones" ? undefined : paso.id}
-          id={`label-${paso.id}`}
-          className="block text-center font-display text-4xl font-bold uppercase leading-[0.95] text-balance md:text-6xl"
-        >
-          {paso.label}
-        </label>
+        {conOpciones ? (
+          <p
+            ref={tituloRef}
+            tabIndex={-1}
+            id={`label-${paso.id}`}
+            className={cn(
+              "block text-center font-display font-bold uppercase leading-[0.95] text-balance outline-none",
+              incrustado ? "text-3xl md:text-4xl" : "text-[2rem] sm:text-4xl md:text-5xl",
+            )}
+          >
+            {paso.label}
+          </p>
+        ) : (
+          <label
+            htmlFor={paso.id}
+            id={`label-${paso.id}`}
+            className={cn(
+              "block text-center font-display font-bold uppercase leading-[0.95] text-balance",
+              incrustado ? "text-3xl md:text-4xl" : "text-[2rem] sm:text-4xl md:text-5xl",
+            )}
+          >
+            {paso.label}
+          </label>
+        )}
         {paso.ayuda && <p className="mt-3 text-center text-base text-muted">{paso.ayuda}</p>}
 
-        <div className="mx-auto mt-8 max-w-xl md:mt-10">
+        <div className={cn("mx-auto max-w-xl", incrustado ? "mt-7" : "mt-8 md:mt-10")}>
           {paso.tipo === "opciones" ? (
-            <div role="radiogroup" aria-labelledby={`label-${paso.id}`} aria-describedby={error ? errorId : undefined} className="grid gap-2.5 sm:grid-cols-2">
+            <div
+              role="radiogroup"
+              aria-labelledby={`label-${paso.id}`}
+              aria-describedby={error ? errorId : undefined}
+              className="grid gap-2.5 sm:grid-cols-2"
+            >
               {paso.opciones.map((op) => {
                 const activo = valor === op;
                 return (
@@ -181,18 +206,50 @@ export default function ContactForm() {
                     type="button"
                     role="radio"
                     aria-checked={activo}
+                    disabled={isSubmitting}
                     onClick={() => {
                       cambiar(op);
-                      // Elegir una opción avanza sola (menos toques en el celular)
-                      if (!ultimo) setTimeout(() => void siguiente(op), 220);
+
                     }}
-                    className={cn(
-                      "min-h-14 rounded-ui border-2 px-5 text-left text-base font-bold transition-colors duration-300",
-                      activo
-                        ? "border-shock-pink bg-shock-pink/15 text-lavender-web"
-                        : "border-line-strong text-lavender-web/80 hover:border-teal hover:text-lavender-web",
-                    )}
+                    className={cn(opcionBase, activo ? opcionActiva : opcionInactiva)}
                   >
+                    {op}
+                  </button>
+                );
+              })}
+            </div>
+          ) : paso.tipo === "multi" ? (
+            <div
+              role="group"
+              aria-labelledby={`label-${paso.id}`}
+              aria-describedby={error ? errorId : undefined}
+              className="grid gap-2.5 sm:grid-cols-2"
+            >
+              {paso.opciones.map((op) => {
+                const activo = seleccion.includes(op);
+                return (
+                  <button
+                    key={op}
+                    type="button"
+                    role="checkbox"
+                    aria-checked={activo}
+                    disabled={isSubmitting}
+                    onClick={() => {
+                      const nueva = activo ? seleccion.filter((s) => s !== op) : [...seleccion, op];
+                      // Se respeta el orden de las opciones, no el de los toques
+                      cambiar(paso.opciones.filter((o) => nueva.includes(o)).join(SEPARADOR_MULTI));
+                    }}
+                    className={cn(opcionBase, activo ? opcionActiva : opcionInactiva)}
+                  >
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "inline-flex size-6 shrink-0 items-center justify-center rounded-md border-2 transition-colors duration-300",
+                        activo ? "border-shock-pink bg-shock-pink text-white" : "border-line-strong",
+                      )}
+                    >
+                      {activo && <LuCheck className="size-4 stroke-[3]" />}
+                    </span>
                     {op}
                   </button>
                 );
@@ -201,9 +258,9 @@ export default function ContactForm() {
           ) : paso.tipo === "textarea" ? (
             <textarea
               id={paso.id}
-              autoFocus
+              autoFocus={tocado}
               rows={3}
-              className={cn(campo, "resize-none text-lg sm:text-xl md:text-2xl")}
+              className={cn(campo, "resize-none text-lg sm:text-xl")}
               placeholder={paso.placeholder}
               value={valor}
               onChange={(e) => cambiar(e.target.value)}
@@ -215,11 +272,12 @@ export default function ContactForm() {
           ) : (
             <input
               id={paso.id}
-              autoFocus
+              // Al cargar no se enfoca: en una página de servicio movería la vista.
+              autoFocus={tocado || (!incrustado && indice === 0)}
               type={paso.tipo}
-              inputMode={paso.tipo === "email" ? "email" : undefined}
-              autoComplete={paso.id === "name" ? "name" : paso.id === "email" ? "email" : paso.id === "brand" ? "organization" : "off"}
-              className={campo}
+              inputMode={paso.tipo === "tel" ? "tel" : undefined}
+              autoComplete={paso.autoComplete ?? "off"}
+              className={cn(campo, !incrustado && "md:text-3xl")}
               placeholder={paso.placeholder}
               value={valor}
               onChange={(e) => cambiar(e.target.value)}
@@ -245,20 +303,53 @@ export default function ContactForm() {
           )}
         </div>
       </div>
+  );
 
-      {/* Navegación */}
-      <div className="mx-auto mt-8 flex max-w-xl flex-col-reverse gap-3 sm:flex-row sm:justify-center">
+  return (
+    <div className="w-full">
+      {/* Progreso */}
+      <div className={incrustado ? "mb-8" : "mb-10 md:mb-14"}>
+        <div className="flex gap-1.5" aria-hidden>
+          {pasos.map((p, i) => (
+            <span
+              key={p.id}
+              className={cn(
+                "h-1.5 flex-1 rounded-full transition-colors duration-500",
+                i < indice ? "bg-teal" : i === indice ? "bg-shock-pink" : "bg-line-strong",
+              )}
+            />
+          ))}
+        </div>
+        <p className="mt-3 text-center text-sm text-subtle">
+          Paso {indice + 1} de {pasos.length}
+        </p>
+      </div>
+
+      {pregunta}
+
+      {/* Navegación: siempre con botón principal (nada avanza solo). */}
+      <div className="mx-auto mt-6 flex max-w-xl flex-col-reverse gap-3 sm:flex-row sm:justify-center">
         {indice === 0 ? (
-          <Button href="/" variant="secondary" className="sm:w-40">
-            Regresar
-          </Button>
+          !incrustado && (
+            <Button href="/" variant="secondary" className="sm:w-40">
+              Regresar
+            </Button>
+          )
         ) : (
           <Button variant="secondary" onClick={atras} disabled={isSubmitting} className="sm:w-40">
             Atrás
           </Button>
         )}
         <Button onClick={() => void siguiente()} disabled={isSubmitting} arrow={!ultimo} className="sm:min-w-40">
-          {isSubmitting ? "Enviando…" : ultimo ? "Enviar evaluación" : paso.opcional && !valor ? "Omitir" : "Siguiente"}
+          {isSubmitting
+            ? "Enviando…"
+            : ultimo
+              ? "Enviar evaluación"
+              : paso.opcional && !valor
+                ? "Omitir"
+                : paso.tipo === "multi"
+                  ? "Continuar"
+                  : "Siguiente"}
         </Button>
       </div>
 

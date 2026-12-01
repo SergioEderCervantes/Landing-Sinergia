@@ -1,0 +1,4 @@
+allowBuilds:
+  # sharp solo lo usa el optimizador de imágenes de Next; con output: "export"
+  # está desactivado (images.unoptimized), así que no hace falta compilarlo.
+  sharp: false
