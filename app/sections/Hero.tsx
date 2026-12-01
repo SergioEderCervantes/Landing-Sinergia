@@ -34,7 +34,7 @@ export default function Hero() {
             {/* Isotipo: acento detrás del texto en móvil, columna propia en escritorio */}
             <div
               aria-hidden
-              className="pointer-events-none absolute -top-6 -right-10 w-44 opacity-25 md:w-64 md:opacity-20 lg:static lg:order-2 lg:col-span-5 lg:w-full lg:opacity-100"
+              className="pointer-events-none absolute -top-6 right-0 w-40 opacity-25 md:w-64 md:opacity-20 lg:static lg:order-2 lg:col-span-5 lg:w-full lg:opacity-100"
             >
               <Parallax desde={6} hasta={-14}>
               <div className="lg:animate-flotar">

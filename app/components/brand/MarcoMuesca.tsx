@@ -15,6 +15,8 @@ type MarcoMuescaProps = {
   variante?: Variante;
   /** Grosor del trazo en px. */
   grosor?: number;
+  /** Relleno con la misma forma (muescas incluidas). Sin él, solo el trazo. */
+  relleno?: string;
 };
 
 const COLORES: Record<Exclude<Variante, "brand">, string> = {
@@ -58,6 +60,7 @@ export default function MarcoMuesca({
   className = "",
   variante = "brand",
   grosor = 2,
+  relleno,
 }: MarcoMuescaProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState<{ w: number; h: number } | null>(null);
@@ -93,7 +96,7 @@ export default function MarcoMuesca({
               </linearGradient>
             </defs>
           )}
-          <path d={trazo(size.w, size.h, grosor / 2)} fill="none" stroke={stroke} strokeWidth={grosor} />
+          <path d={trazo(size.w, size.h, grosor / 2)} fill={relleno ?? "none"} stroke={stroke} strokeWidth={grosor} />
         </svg>
       )}
       {children}

@@ -7,12 +7,6 @@ export const HERO = {
   titulo: { antes: "De invisible a", destacado: "inolvidable" },
   bajada:
     "Combinamos creatividad, estrategia, datos y tecnología para que tu marca conecte, crezca y venda.",
-  servicios: [
-    "Marketing digital",
-    "Branding y diseño",
-    "Estrategia y datos",
-    "Web y automatizaciones",
-  ],
   ctaSecundario: { label: "Ver casos", href: "#casos" },
   confianza: {
     texto: "Marcas que ya crecen con Sinergia",
@@ -59,35 +53,26 @@ export const PROCESO = {
   ],
 } as const;
 
-/** "Lo hacemos por ti" (pitch, diapositiva 5). Copy en borrador. */
+/** "Lo hacemos por ti" (pitch, diapositiva 5). Cada tarjeta lleva a su página. */
 export const SERVICIOS = {
   eyebrow: "Lo hacemos por ti",
   titulo: { antes: "Todo lo que tu marca necesita,", destacado: "en un mismo equipo" },
-  bajada: "Marketing, diseño, datos y tecnología trabajando juntos. Sin coordinar a cinco proveedores distintos.",
+  bajada: "Marketing, diseño y tecnología trabajando juntos. Sin coordinar a cinco proveedores distintos.",
   items: [
     {
-      icono: "marketing",
+      servicio: "marketing",
       titulo: "Marketing digital con propósito",
-      texto: "Redes, contenido y campañas que conectan con tu audiencia y traen clientes.",
-      incluye: ["Gestión de redes sociales", "Producción de reels y foto", "Campañas en Meta y Google Ads"],
+      texto: "Redes, contenido, campañas y analítica de datos que conectan con tu audiencia, traen clientes y mejoran cada mes.",
     },
     {
-      icono: "branding",
+      servicio: "branding",
       titulo: "Branding y diseño gráfico",
-      texto: "Una identidad clara y consistente que transmite el nivel real de tu marca.",
-      incluye: ["Identidad y logotipo", "Sistema visual de marca", "Diseño editorial y digital"],
+      texto: "Una identidad clara y consistente que transmite el nivel real de tu marca, del logotipo al empaque.",
     },
     {
-      icono: "datos",
-      titulo: "Estrategia y análisis de datos",
-      texto: "Decisiones con datos: sabemos qué funciona, por qué, y lo mejoramos cada mes.",
-      incluye: ["Estrategia de marca y contenido", "Métricas y reportes claros", "Optimización continua"],
-    },
-    {
-      icono: "web",
+      servicio: "software",
       titulo: "Aplicaciones web y automatizaciones",
       texto: "Sitios, apps y automatizaciones a la medida que ahorran tiempo y venden por ti.",
-      incluye: ["Sitios web y landing pages", "Software a la medida", "Automatización de WhatsApp y CRM"],
     },
   ],
 } as const;

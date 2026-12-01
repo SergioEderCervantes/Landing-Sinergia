@@ -2,8 +2,9 @@
 
 // Banda clara diagonal: un tramo de fondo en lavanda de marca, de borde a
 // borde y sin redondeo, con los bordes en diagonal y una cinta teal desfasada
-// detrás. Al hacer scroll la banda se inclina un poco (skewY) y sus fragmentos
-// hacen parallax; todo con transform, para no repintar en cada cuadro.
+// detrás. Al hacer scroll la banda se inclina un poco (skewY), con transform
+// para no repintar en cada cuadro. Sin fragmentos decorativos: quedaban
+// debajo de las tarjetas y se veían cortados.
 // Con prefers-reduced-motion queda fija.
 //
 // Tamaños (para que el claro no domine la página):
@@ -18,7 +19,6 @@
 
 import { useRef, type CSSProperties, type ReactNode } from "react";
 import { ensureGsap, gsap, useGSAP } from "../../lib/gsapClient";
-import Fragmento from "./Fragmento";
 
 type Tamano = "normal" | "compacta" | "parcial" | "inferior" | "cinta";
 
@@ -96,7 +96,6 @@ export default function BandaClara({
       const el = ref.current;
       if (!el) return;
       const capa = el.querySelector<HTMLElement>("[data-capa]");
-      const fragmentos = gsap.utils.toArray<HTMLElement>("[data-frag]", el);
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const st = { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.6 };
@@ -109,10 +108,6 @@ export default function BandaClara({
             { skewY: alto === 1 ? -0.6 : 0.6, ease: "none", scrollTrigger: st },
           );
         }
-        // Parallax: los fragmentos se desplazan más lento que la página
-        fragmentos.forEach((f, n) => {
-          gsap.fromTo(f, { yPercent: n % 2 ? -25 : 25 }, { yPercent: n % 2 ? 25 : -25, ease: "none", scrollTrigger: st });
-        });
       });
       return () => mm.revert();
     },
@@ -146,19 +141,10 @@ export default function BandaClara({
             className="absolute inset-x-0 -inset-y-2 bg-[var(--teal-marca)]"
             style={{ clipPath: forma, transform: "translateY(8px)" }}
           />
-          {/* Banda: lavanda de marca → tinte teal, brillos, halftone y fragmentos */}
+          {/* Banda: lavanda de marca → tinte teal, brillos y halftone. Sin fragmentos:
+              quedaban debajo de las tarjetas y se veían cortados. */}
           <div className="absolute inset-0 overflow-hidden" style={{ clipPath: forma, backgroundImage: brillos }}>
             <div className="bg-halftone-oscuro absolute inset-0" />
-            {!decorativa && (
-              <>
-                <div data-frag className="absolute top-[12%] -right-10 md:-right-6">
-                  <Fragmento giro={90} color="var(--teal-marca)" className="h-32 opacity-25 md:h-52" />
-                </div>
-                <div data-frag className="absolute bottom-[10%] -left-8">
-                  <Fragmento giro={270} reflejo color="var(--pink-marca)" className="h-24 opacity-15 md:h-36" />
-                </div>
-              </>
-            )}
           </div>
         </div>
       </div>

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { FaWhatsapp } from "react-icons/fa6";
 import { LuMail, LuMapPin } from "react-icons/lu";
 import { Fragmento } from "../components/brand";
+import { LISTA_SERVICIOS } from "../content/servicios";
 import { SITIO } from "../content/sitio";
 import RedesSociales from "./RedesSociales";
 
@@ -31,41 +32,50 @@ export default function Footer() {
       <div aria-hidden className="bg-brand-line absolute inset-x-0 top-0 h-px opacity-70" />
       <Fragmento
         giro={90}
-        className="pointer-events-none absolute -right-16 -bottom-20 h-72 text-deep/70 md:-right-10 md:h-96"
+        className="pointer-events-none absolute right-4 bottom-16 h-40 text-deep/70 md:right-8 md:bottom-20 md:h-56"
       />
 
       <div className="container-brand relative grid grid-cols-2 gap-x-6 gap-y-8 pt-10 pb-8 md:grid-cols-12 md:gap-8 md:pt-20 md:pb-10">
         {/* Marca */}
-        <div className="col-span-2 md:col-span-5">
+        <div className="col-span-2 md:col-span-4">
           <Link href="/" aria-label={`${SITIO.nombre}, inicio`} className="inline-block rounded-md">
             <Image src="/logos/logotipo_blanco.svg" alt="" width={1080} height={303} className="h-8 w-auto md:h-9" />
           </Link>
           <p className="mt-4 hidden max-w-sm text-sm leading-relaxed text-muted md:block">{SITIO.descripcion}</p>
         </div>
 
-        {/* Navegación */}
-        <div className="col-span-2 md:col-span-2">
+        {/* Servicios */}
+        <div className="col-span-1 md:col-span-3">
+          <Columna titulo="Servicios">
+            <ul>
+              {LISTA_SERVICIOS.map((s) => (
+                <li key={s.id}>
+                  <Link href={s.href} prefetch={false} className={enlace}>
+                    {s.nombre}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Columna>
+        </div>
+
+        {/* Navegación (los servicios ya tienen su columna) */}
+        <div className="col-span-1 md:col-span-2">
           <Columna titulo="Explora">
-            {/* Móvil: 2 columnas para ahorrar altura; escritorio: lista */}
-            <ul className="grid grid-cols-2 gap-x-6 md:block">
-              {SITIO.nav.map((item) => (
+            <ul>
+              {SITIO.explora.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className={enlace}>
+                  <Link href={item.href} prefetch={false} className={enlace}>
                     {item.label}
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link href={SITIO.cta.href} prefetch={false} className={enlace}>
-                  Contacto
-                </Link>
-              </li>
             </ul>
           </Columna>
         </div>
 
         {/* Contacto */}
-        <div className="col-span-2 md:col-span-5">
+        <div className="col-span-2 md:col-span-3">
           <Columna titulo="Contacto">
             <ul>
               <li>

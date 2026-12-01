@@ -55,12 +55,13 @@ export default function CaseStudyCard({ caso, index, oscuro = false }: Props) {
         {/* Parallax: la imagen es 20% más alta que el marco y se desplaza dentro */}
         <Parallax desde={-8} hasta={8} className="absolute inset-x-0 -inset-y-[10%]">
           <Image
-            src={caso.imagen.src}
+            // El inicio solo muestra casos reales, que siempre llevan imagen.
+            src={caso.imagen?.src ?? "/logos/isotipo.svg"}
             alt={`Trabajo de Sinergia para ${caso.name}`}
             fill
             sizes="(min-width: 1024px) 58vw, (min-width: 640px) 90vw, 100vw"
             className="object-cover"
-            style={{ objectPosition: caso.imagen.posicion ?? "50% 50%" }}
+            style={{ objectPosition: caso.imagen?.posicion ?? "50% 50%" }}
           />
         </Parallax>
         <div aria-hidden className="absolute inset-0 bg-linear-to-t from-gunmetal/50 via-transparent to-transparent" />
@@ -76,8 +77,9 @@ export default function CaseStudyCard({ caso, index, oscuro = false }: Props) {
         ))}
       </div>
 
-      {/* 4 · Qué hicimos */}
-      <Card interactive className="lg:col-span-6 lg:row-start-3">
+      {/* 4 · Qué hicimos. En móvil se omite: la tarjeta ya es larga y las
+          cifras y los logros cuentan lo importante. */}
+      <Card interactive className="hidden md:block lg:col-span-6 lg:row-start-3">
         <Etiqueta tono="pink">La estrategia Sinergia</Etiqueta>
         <ul className="mt-4 space-y-2.5">
           {caso.services.map((s) => (
