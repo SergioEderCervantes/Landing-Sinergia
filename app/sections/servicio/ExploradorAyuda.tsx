@@ -149,12 +149,20 @@ export default function ExploradorAyuda({ items, colorA, colorB }: Props) {
                 id={panelId}
                 inert={!abierto}
                 className={cn(
-                  "grid transition-[grid-template-rows] duration-300 ease-out lg:hidden",
+                  "grid transition-[grid-template-rows] duration-[400ms] ease-brand motion-reduce:transition-none lg:hidden",
                   abierto ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
                 )}
               >
                 <div className="overflow-hidden">
-                  <div className={cn("pb-6 pl-12 transition-opacity duration-300 sm:pl-14", abierto ? "opacity-100" : "opacity-0")}>
+                  {/* El contenido entra con opacidad y un leve desplazamiento (solo compositor) */}
+                  <div
+                    className={cn(
+                      "pb-6 pl-12 transition-[opacity,translate] sm:pl-14",
+                      abierto
+                        ? "translate-y-0 opacity-100 delay-75 duration-500 ease-brand"
+                        : "-translate-y-2 opacity-0 duration-200 ease-out",
+                    )}
+                  >
                     <p className="text-base leading-relaxed text-muted">{item.texto}</p>
                     <Entregables items={item.entregables} className="mt-4" />
                     <a

@@ -62,8 +62,14 @@ export default function PaginaServicio({ id }: { id: ServicioId }) {
 
       <HeroServicio servicio={servicio} />
       <Ayuda servicio={servicio} />
-      <CasosServicio servicio={servicio} />
-      <EvaluaServicio servicio={servicio} />
+      {/* cv-movil: ver globals.css (acordeón fluido en móvil) */}
+      <div className="cv-movil">
+        <CasosServicio servicio={servicio} />
+      </div>
+      <div className="cv-movil">
+        <EvaluaServicio servicio={servicio} />
+      </div>
+      {/* Sin cv-movil: la cinta teal de su banda sobresale por abajo y se recortaría */}
       <OtrosServicios actual={servicio.id} />
     </main>
   );
