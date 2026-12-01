@@ -77,7 +77,7 @@ export default function HeroServicio({ servicio }: { servicio: Servicio }) {
               {hero.bajada}
             </p>
             <div className="mt-7 flex animate-entrada flex-col gap-4 sm:flex-row sm:items-center sm:gap-7" style={retraso(360)}>
-              <Button href="#evalua" size="lg" arrow>
+              <Button href="#evalua-form" size="lg" arrow>
                 Evalúa mi negocio
               </Button>
               <a

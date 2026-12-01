@@ -7,7 +7,7 @@
 //    La página de servicio actual queda marcada (aria-current).
 // Es transparente arriba del todo y se vuelve sólido al hacer scroll.
 // Siempre visible: la acción principal queda a la mano en todo momento.
-// En una página de servicio la acción principal baja a su evaluación (#evalua)
+// En una página de servicio la acción principal baja a su evaluación (#evalua-form, directo a la tarjeta del formulario)
 // en vez de llevar a /contacto.
 
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -30,7 +30,7 @@ export default function Header() {
   // (El export estático puede servir /marketing.html o /marketing/.)
   const ruta = usePathname().replace(/\.html$/, "").replace(/(.)\/$/, "$1");
   const enServicio = LISTA_SERVICIOS.some((s) => s.href === ruta);
-  const cta = { label: SITIO.cta.label, href: enServicio ? "#evalua" : SITIO.cta.href };
+  const cta = { label: SITIO.cta.label, href: enServicio ? "#evalua-form" : SITIO.cta.href };
   // Cada enlace del menú llama a close() al tocarse, así que el menú se cierra
   // tanto al navegar a otra página como al ir a un ancla de la misma.
   const close = useCallback(() => setOpen(false), []);

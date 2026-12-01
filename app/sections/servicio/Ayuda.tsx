@@ -18,7 +18,15 @@ export default function Ayuda({ servicio }: { servicio: Servicio }) {
   const items = ayuda.items.map(({ icono: Icono, ...resto }) => ({ ...resto, icono: <Icono /> }));
 
   return (
-    <BandaClara id="ayuda" aria-labelledby="ayuda-titulo" sentido="derecha" className="mt-12 md:mt-16">
+    // En lg todo debe caber en una pantalla: menos aire en la banda, título y
+    // bajada lado a lado, y renglones más bajos (ver ExploradorAyuda).
+    <BandaClara
+      id="ayuda"
+      aria-labelledby="ayuda-titulo"
+      sentido="derecha"
+      sinPadding
+      className="mt-12 py-[calc(max(28px,6vw)+3rem)] md:mt-16 md:py-[calc(max(28px,6vw)+4rem)] lg:py-[calc(max(22px,4vw)+2rem)]"
+    >
       <div className="container-brand">
         <SectionHeader
           id="ayuda-titulo"
@@ -30,8 +38,9 @@ export default function Ayuda({ servicio }: { servicio: Servicio }) {
             </>
           }
           description={ayuda.bajada}
+          className="lg:grid lg:grid-cols-2 lg:items-end lg:gap-x-12 lg:[&>*:first-child]:col-span-2 lg:[&>*:first-child]:justify-self-start lg:[&_h2]:text-5xl"
         />
-        <div className="mt-10 md:mt-14">
+        <div className="mt-10 md:mt-14 lg:mt-8">
           <ExploradorAyuda items={items} colorA={acento.a} colorB={acento.b} />
         </div>
       </div>
