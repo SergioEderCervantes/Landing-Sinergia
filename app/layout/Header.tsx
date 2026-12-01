@@ -6,7 +6,8 @@
 //  - ≥ md: logo + los 3 servicios y Contacto + acción principal.
 //    La página de servicio actual queda marcada (aria-current).
 // Es transparente arriba del todo y se vuelve sólido al hacer scroll.
-// Siempre visible: la acción principal queda a la mano en todo momento.
+// En móvil siempre visible. En ≥ md se esconde al bajar y reaparece al subir
+// (o al enfocar algo dentro con el teclado).
 // En una página de servicio la acción principal baja a su evaluación (#evalua-form, directo a la tarjeta del formulario)
 // en vez de llevar a /contacto.
 
@@ -26,6 +27,7 @@ const enlaceNav =
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [oculto, setOculto] = useState(false);
   // En páginas de servicio la acción principal baja a la evaluación de la página.
   // (El export estático puede servir /marketing.html o /marketing/.)
   const ruta = usePathname().replace(/\.html$/, "").replace(/(.)\/$/, "$1");
@@ -38,11 +40,19 @@ export default function Header() {
   // Estado según el scroll (con rAF para no saturar el hilo principal en móvil)
   useEffect(() => {
     let ticking = false;
+    let ultimoY = window.scrollY;
     const onScroll = () => {
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(() => {
-        setScrolled(window.scrollY > 8);
+        const y = window.scrollY;
+        setScrolled(y > 8);
+        // Umbral de unos px para que no tiemble con scrolls mínimos
+        const delta = y - ultimoY;
+        if (Math.abs(delta) > 6) {
+          setOculto(delta > 0 && y > 120);
+          ultimoY = y;
+        }
         ticking = false;
       });
     };
@@ -99,14 +109,15 @@ export default function Header() {
     <>
       <header
         className={[
-          "fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-[background-color,border-color] duration-500 ease-brand",
+          "fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-[background-color,border-color,translate] duration-500 ease-brand md:focus-within:translate-y-0",
+          oculto && !open ? "md:-translate-y-full" : "",
           // Fondo casi opaco sin backdrop-blur: el desenfoque se recalcula en cada
           // cuadro del scroll y era de lo más caro de la página.
           solid ? "border-b border-white/10 bg-gunmetal/95" : "border-b border-transparent",
         ].join(" ")}
       >
         <div className="container-brand flex h-16 items-center justify-between gap-4 md:h-20">
-          <Link href="/" aria-label={`${SITIO.nombre}, inicio`} className="shrink-0 rounded-md">
+          <Link href="/" aria-label={`${SITIO.nombre}, inicio`} onClick={close} className="shrink-0 rounded-md">
             <Image
               src="/logos/logotipo_blanco.svg"
               alt=""
