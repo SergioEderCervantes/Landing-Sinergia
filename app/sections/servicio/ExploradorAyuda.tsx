@@ -129,7 +129,7 @@ export default function ExploradorAyuda({ items, colorA, colorB }: Props) {
                 <span
                   aria-hidden
                   className={cn(
-                    "grid size-10 shrink-0 place-items-center rounded-full border-2 transition-[transform,border-color,background-color,color] duration-300 ease-out lg:hidden",
+                    "grid size-10 shrink-0 place-items-center rounded-full border-2 transition-[transform,border-color,background-color,color] duration-500 ease-in-out lg:hidden",
                     abierto ? "rotate-45 border-shock-pink bg-shock-pink text-white" : "border-line-strong text-teal",
                   )}
                 >
@@ -149,8 +149,10 @@ export default function ExploradorAyuda({ items, colorA, colorB }: Props) {
                 id={panelId}
                 inert={!abierto}
                 className={cn(
-                  "grid transition-[grid-template-rows] duration-[400ms] ease-brand motion-reduce:transition-none lg:hidden",
-                  abierto ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+                  // Lento a propósito (decisión 2026-12-01): con una apertura corta se
+                  // notaban los cuadros perdidos en el celular.
+                  "grid transition-[grid-template-rows] ease-in-out motion-reduce:transition-none lg:hidden",
+                  abierto ? "grid-rows-[1fr] duration-700" : "grid-rows-[0fr] duration-[600ms] delay-100",
                 )}
               >
                 <div className="overflow-hidden">
@@ -159,8 +161,8 @@ export default function ExploradorAyuda({ items, colorA, colorB }: Props) {
                     className={cn(
                       "pb-6 pl-12 transition-[opacity,translate] sm:pl-14",
                       abierto
-                        ? "translate-y-0 opacity-100 delay-75 duration-500 ease-brand"
-                        : "-translate-y-2 opacity-0 duration-200 ease-out",
+                        ? "translate-y-0 opacity-100 delay-200 duration-700 ease-out"
+                        : "-translate-y-2 opacity-0 duration-300 ease-in",
                     )}
                   >
                     <p className="text-base leading-relaxed text-muted">{item.texto}</p>
